@@ -1,5 +1,8 @@
 [gd_scene format=3 uid="uid://bvvk6oiosfxhl"]
 
+[ext_resource type="Script" uid="uid://biodel7xugwxh" path="res://player_spawner.gd" id="1_ig7tw"]
+
 [node name="main" type="Node" unique_id=345240201]
+script = ExtResource("1_ig7tw")
 
 [node name="game" type="Node2D" parent="." unique_id=1347225855]
