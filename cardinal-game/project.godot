@@ -11,10 +11,12 @@ config_version=5
 [GD-Sync]
 
 version="1.0.2"
+uniqueUsername=false
 
 [application]
 
 config/name="Bird Bash"
+run/main_scene="uid://bvvk6oiosfxhl"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 

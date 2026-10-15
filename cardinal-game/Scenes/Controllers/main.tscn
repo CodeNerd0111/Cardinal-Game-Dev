@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://bvvk6oiosfxhl"]
+
+[ext_resource type="Script" uid="uid://68hngfbe8ori" path="res://Scenes/Controllers/main.gd" id="1_hagpg"]
+[ext_resource type="Script" uid="uid://biodel7xugwxh" path="res://Scenes/Controllers/player_spawner.gd" id="2_rso6a"]
+[ext_resource type="PackedScene" uid="uid://b42jqg20ohlc1" path="res://Scenes/Characters/Players/player.tscn" id="3_ll7h1"]
+
+[node name="main" type="Node" unique_id=345240201]
+script = ExtResource("1_hagpg")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=119569144]
+
+[node name="EventBus" type="Node" parent="." unique_id=644137343]
+
+[node name="Players" type="Node2D" parent="." unique_id=1463247971]
+script = ExtResource("2_rso6a")
+player_scene = ExtResource("3_ll7h1")
+
+[node name="Enemies" type="Node2D" parent="." unique_id=1737978975]
+
+[node name="Coins" type="Node2D" parent="." unique_id=1032387696]

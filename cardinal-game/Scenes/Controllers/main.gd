@@ -25,11 +25,11 @@ func connection_failed(error: int) -> void:
 func lobby_created(lobby_name: String) -> void:
 	print("Created lobby ", lobby_name)
 
-func lobby_creation_failed(lobby_name: String, error: int) -> void:
+func lobby_creation_failed(lobby_name: String, _error: int) -> void:
 	print("Failed to create lobby ", lobby_name)
 
 func lobby_joined(lobby_name: String) -> void:
 	print("Joined lobby ", lobby_name)
 
-func lobby_join_failed(lobby_name: String, error: int) -> void:
+func lobby_join_failed(lobby_name: String, _error: int) -> void:
 	print("Lobby join failed ", lobby_name)

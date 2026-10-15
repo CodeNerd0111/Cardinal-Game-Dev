@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://b42jqg20ohlc1"]
+
+[ext_resource type="Script" uid="uid://bpldhq8v54u1q" path="res://Scenes/Characters/Players/player.gd" id="1_tipsp"]
+[ext_resource type="Texture2D" uid="uid://c1gs32f3hbb8b" path="res://icon.svg" id="2_i08ds"]
+[ext_resource type="Script" uid="uid://fcoih1ax5dcs" path="res://addons/GD-Sync/Scripts/Types/PropertySynchronizer.gd" id="3_2pfss"]
+[ext_resource type="Script" uid="uid://dqpkvnosbpdvd" path="res://addons/GD-Sync/Scripts/Types/SynchronizedAnimatedSprite2D.gd" id="3_3wbv4"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_cyu1i"]
+radius = 75.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cyu1i"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_i08ds")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Player" type="CharacterBody2D" unique_id=603982967]
+motion_mode = 1
+script = ExtResource("1_tipsp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2050991677]
+shape = SubResource("CircleShape2D_cyu1i")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1137609898]
+sprite_frames = SubResource("SpriteFrames_cyu1i")
+script = ExtResource("3_3wbv4")
+metadata/_custom_type_script = "uid://dqpkvnosbpdvd"
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2096467476]
+
+[node name="PropertySynchronizer" type="Node" parent="." unique_id=536212141]
+script = ExtResource("3_2pfss")
+broadcast = 2
+node_path = NodePath("..")
+properties = PackedStringArray("global_position")
+interpolated = false
+interpolation_speed = 1.0
+extrapolation = null
+extrapolated = false
+max_extrapolation_time = 0.2
+metadata/_custom_type_script = "uid://fcoih1ax5dcs"
