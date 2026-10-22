@@ -9,7 +9,6 @@ script = ExtResource("1_hagpg")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=119569144]
 
-[node name="EventBus" type="Node" parent="." unique_id=644137343]
 
 [node name="Players" type="Node2D" parent="." unique_id=1463247971]
 script = ExtResource("2_rso6a")
