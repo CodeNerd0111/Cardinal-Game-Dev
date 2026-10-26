@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cnbvajyx4vav5"
-path="res://.godot/imported/CarlUp.svg-ec14d2d493bce29aef9ed0c76063ce5c.ctex"
+uid="uid://drypybbrj2afh"
+path="res://.godot/imported/CarlMid.svg-e06e834d791e30ceb11c17a48465a680.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/CarlUp.svg"
-dest_files=["res://.godot/imported/CarlUp.svg-ec14d2d493bce29aef9ed0c76063ce5c.ctex"]
+source_file="res://Assets/Cardinal/CarlMid.svg"
+dest_files=["res://.godot/imported/CarlMid.svg-e06e834d791e30ceb11c17a48465a680.ctex"]
 
 [params]
 

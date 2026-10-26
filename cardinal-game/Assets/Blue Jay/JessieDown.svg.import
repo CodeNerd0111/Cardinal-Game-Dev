@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://da4lllcamogg6"
-path="res://.godot/imported/CarlMid.svg-c5909c8e62cd07a025a6303f90163d61.ctex"
+uid="uid://bv5hgk15w0ff4"
+path="res://.godot/imported/JessieDown.svg-86785045db53384db06ab3dd2d2d179e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/CarlMid.svg"
-dest_files=["res://.godot/imported/CarlMid.svg-c5909c8e62cd07a025a6303f90163d61.ctex"]
+source_file="res://Assets/Blue Jay/JessieDown.svg"
+dest_files=["res://.godot/imported/JessieDown.svg-86785045db53384db06ab3dd2d2d179e.ctex"]
 
 [params]
 
