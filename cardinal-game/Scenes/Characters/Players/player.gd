@@ -1,15 +1,26 @@
 extends CharacterBody2D
 
-@onready var _animated_sprite = $AnimatedSprite2D
-@onready var _collision_shape = $CollisionShape2D
+@onready var _animated_sprite: SynchronizedAnimatedSprite2D = $AnimatedSprite2D
+@onready var _collision_shape: CollisionPolygon2D = $CollisionShape2D
+@onready var _camera: Camera2D = $Camera2D
 
 @export var speed: float
 var bird_direction: int = 1
+
+func _ready() -> void:
+	GDSync.connect_gdsync_owner_changed(self, owner_changed)
+
+func owner_changed(owner_id: int):
+	var is_owner: bool = GDSync.is_gdsync_owner(self)
+	_camera.enabled = is_owner
 
 func _process(_delta):
 	_animated_sprite.play_synced("Cardinal")
 
 func _physics_process(delta: float) -> void:
+	if !GDSync.is_gdsync_owner(self):
+		return
+	
 	calculate_velocity()
 	get_bird_direction()
 	_animated_sprite.flip_h = bird_direction == -1
