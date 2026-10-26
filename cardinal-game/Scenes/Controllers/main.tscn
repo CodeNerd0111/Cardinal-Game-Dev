@@ -1,15 +1,83 @@
 [gd_scene format=3 uid="uid://bvvk6oiosfxhl"]
 
 [ext_resource type="Script" uid="uid://68hngfbe8ori" path="res://Scenes/Controllers/main.gd" id="1_hagpg"]
+[ext_resource type="Script" uid="uid://bsydjptq0wdnj" path="res://Scenes/UI/lobby_screen.gd" id="2_ll7h1"]
 [ext_resource type="Script" uid="uid://biodel7xugwxh" path="res://Scenes/Controllers/player_spawner.gd" id="2_rso6a"]
 [ext_resource type="PackedScene" uid="uid://b42jqg20ohlc1" path="res://Scenes/Characters/Players/player.tscn" id="3_ll7h1"]
 
 [node name="main" type="Node" unique_id=345240201]
 script = ExtResource("1_hagpg")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=119569144]
+[node name="UILayer" type="CanvasLayer" parent="." unique_id=119569144]
 
-[node name="EventBus" type="Node" parent="." unique_id=644137343]
+[node name="PreLobbyScreen" type="Control" parent="UILayer" unique_id=2114001793]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_left = -1.0
+offset_top = -12.0
+offset_right = 1151.0
+offset_bottom = 636.0
+script = ExtResource("2_ll7h1")
+
+[node name="LobbyCodeEdit" type="TextEdit" parent="UILayer/PreLobbyScreen" unique_id=381658159]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -245.0
+offset_top = 69.0
+offset_right = 4.9995117
+offset_bottom = 103.0
+grow_horizontal = 2
+grow_vertical = 2
+placeholder_text = "Enter Room Code Here..."
+emoji_menu_enabled = false
+
+[node name="JoinLobbyButton" type="Button" parent="UILayer/PreLobbyScreen" unique_id=793895281]
+layout_mode = 0
+offset_left = 616.0
+offset_top = 393.0
+offset_right = 716.0
+offset_bottom = 427.0
+text = "Join Lobby"
+
+[node name="CreateLobbyButton" type="Button" parent="UILayer/PreLobbyScreen" unique_id=1065735917]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -60.0
+offset_top = -17.0
+offset_right = 60.0
+offset_bottom = 17.0
+grow_horizontal = 2
+grow_vertical = 2
+offset_transform_enabled = true
+text = "Create Lobby"
+
+[node name="NoLobbyLabel" type="Label" parent="UILayer/PreLobbyScreen" unique_id=206147729]
+visible = false
+custom_maximum_size = Vector2(250, 37)
+layout_mode = 0
+offset_left = 332.0
+offset_top = 430.0
+offset_right = 582.0
+offset_bottom = 467.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/font_size = 12
+text = "An error occurred. Check that the code you entered is valid."
+autowrap_mode = 3
+
+[node name="LobbyHUD" type="Control" parent="UILayer" unique_id=833785195]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
 
 [node name="Players" type="Node2D" parent="." unique_id=1463247971]
 script = ExtResource("2_rso6a")

@@ -44,18 +44,39 @@ animations = [{
 }],
 "loop": 1,
 "name": &"Cardinal",
-"speed": 6.0
+"speed": 8.0
 }]
 
 [node name="Player" type="CharacterBody2D" unique_id=603982967]
+collision_mask = 63
 motion_mode = 1
+platform_floor_layers = 4294901776
+platform_wall_layers = 16
 script = ExtResource("1_tipsp")
+speed = 600.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1137609898]
+scale = Vector2(0.1227876, 0.12278759)
 sprite_frames = SubResource("SpriteFrames_cyu1i")
 animation = &"Blue Jay"
 script = ExtResource("3_3wbv4")
 metadata/_custom_type_script = "uid://dqpkvnosbpdvd"
+
+[node name="CollisionShape2D" type="CollisionPolygon2D" parent="." unique_id=283380896]
+position = Vector2(0, 2)
+polygon = PackedVector2Array(49, 20, -13, 20, -60, -1, -52, -20)
+
+[node name="PropertySynchronizer" type="Node" parent="CollisionShape2D" unique_id=468109040]
+script = ExtResource("3_2pfss")
+broadcast = 2
+node_path = NodePath("..")
+properties = PackedStringArray("scale")
+interpolated = false
+interpolation_speed = 30.0
+extrapolation = null
+extrapolated = false
+max_extrapolation_time = 0.2
+metadata/_custom_type_script = "uid://fcoih1ax5dcs"
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2096467476]
 
@@ -64,12 +85,8 @@ script = ExtResource("3_2pfss")
 broadcast = 2
 node_path = NodePath("..")
 properties = PackedStringArray("global_position")
-interpolated = false
-interpolation_speed = 1.0
-extrapolation = null
+interpolated = true
+interpolation_speed = 30.0
 extrapolated = false
 max_extrapolation_time = 0.2
 metadata/_custom_type_script = "uid://fcoih1ax5dcs"
-
-[node name="CollisionShape2D" type="CollisionPolygon2D" parent="." unique_id=283380896]
-polygon = PackedVector2Array(236, 113, -79, 183, -486, 6, -425, -153)

@@ -1,12 +1,43 @@
-extends Node2D
+extends CharacterBody2D
 
+@onready var _animated_sprite: SynchronizedAnimatedSprite2D = $AnimatedSprite2D
+@onready var _collision_shape: CollisionPolygon2D = $CollisionShape2D
+@onready var _camera: Camera2D = $Camera2D
 
+@export var speed: float
+var bird_direction: int = 1
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	GDSync.connect_gdsync_owner_changed(self, owner_changed)
 
+func owner_changed(owner_id: int):
+	var is_owner: bool = GDSync.is_gdsync_owner(self)
+	_camera.enabled = is_owner
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+func _process(_delta):
+	_animated_sprite.play_synced("Cardinal")
+
+func _physics_process(delta: float) -> void:
+	if !GDSync.is_gdsync_owner(self):
+		return
+	
+	calculate_velocity()
+	get_bird_direction()
+	_animated_sprite.flip_h = bird_direction == -1
+	_collision_shape.scale.x = bird_direction
+	move_and_slide()
+	for i in get_slide_collision_count():
+		var collision = get_slide_collision(i)
+
+func calculate_velocity() -> Vector2:
+	var input_dir = Input.get_vector("Fly Left", "Fly Right", "Fly Up", "Fly Down")
+	velocity = input_dir.normalized() * speed
+	return velocity
+
+# -1 for Left, 1 for Right
+func get_bird_direction() -> int:
+	if (velocity.x > 0):
+		bird_direction = -1
+	elif (velocity.x < 0):
+		bird_direction = 1
+	return bird_direction
