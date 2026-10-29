@@ -64,6 +64,7 @@ speed = 600.0
 scale = Vector2(0.1227876, 0.12278759)
 sprite_frames = SubResource("SpriteFrames_cyu1i")
 animation = &"Cardinal"
+flip_h = true
 script = ExtResource("3_3wbv4")
 metadata/_custom_type_script = "uid://dqpkvnosbpdvd"
 
