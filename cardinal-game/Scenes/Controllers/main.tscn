@@ -1,83 +1,222 @@
 [gd_scene format=3 uid="uid://bvvk6oiosfxhl"]
 
 [ext_resource type="Script" uid="uid://68hngfbe8ori" path="res://Scenes/Controllers/main.gd" id="1_hagpg"]
-[ext_resource type="Script" uid="uid://bsydjptq0wdnj" path="res://Scenes/UI/lobby_screen.gd" id="2_ll7h1"]
+[ext_resource type="Script" uid="uid://bsydjptq0wdnj" path="res://Scenes/UI/pre_lobby_screen.gd" id="2_ll7h1"]
 [ext_resource type="Script" uid="uid://biodel7xugwxh" path="res://Scenes/Controllers/player_spawner.gd" id="2_rso6a"]
+[ext_resource type="Script" uid="uid://dle1g6ow463va" path="res://Scenes/UI/loading_screen.gd" id="2_timmp"]
 [ext_resource type="PackedScene" uid="uid://b42jqg20ohlc1" path="res://Scenes/Characters/Players/player.tscn" id="3_ll7h1"]
+[ext_resource type="Script" uid="uid://dwsql6gjjgbse" path="res://Scenes/UI/lobby_screen.gd" id="4_timmp"]
 
 [node name="main" type="Node" unique_id=345240201]
 script = ExtResource("1_hagpg")
 
 [node name="UILayer" type="CanvasLayer" parent="." unique_id=119569144]
 
+[node name="LoadingScreen" type="Control" parent="UILayer" unique_id=116449031]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_timmp")
+
+[node name="Label" type="Label" parent="UILayer/LoadingScreen" unique_id=465064640]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -37.5
+offset_top = -11.5
+offset_right = 37.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Connecting to Server..."
+
 [node name="PreLobbyScreen" type="Control" parent="UILayer" unique_id=2114001793]
 visible = false
 layout_mode = 3
-anchors_preset = 0
-offset_left = -1.0
-offset_top = -12.0
-offset_right = 1151.0
-offset_bottom = 636.0
-script = ExtResource("2_ll7h1")
-
-[node name="LobbyCodeEdit" type="TextEdit" parent="UILayer/PreLobbyScreen" unique_id=381658159]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -245.0
-offset_top = 69.0
-offset_right = 4.9995117
-offset_bottom = 103.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-placeholder_text = "Enter Room Code Here..."
-emoji_menu_enabled = false
+script = ExtResource("2_ll7h1")
 
-[node name="JoinLobbyButton" type="Button" parent="UILayer/PreLobbyScreen" unique_id=793895281]
-layout_mode = 0
-offset_left = 616.0
-offset_top = 393.0
-offset_right = 716.0
-offset_bottom = 427.0
-text = "Join Lobby"
-
-[node name="CreateLobbyButton" type="Button" parent="UILayer/PreLobbyScreen" unique_id=1065735917]
+[node name="UIContainer" type="Control" parent="UILayer/PreLobbyScreen" unique_id=1158727726]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -60.0
-offset_top = -17.0
-offset_right = 60.0
-offset_bottom = 17.0
+offset_left = -232.5
+offset_top = -7.0
+offset_right = 232.5
+offset_bottom = 152.0
 grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CreateLobbyButton" type="Button" parent="UILayer/PreLobbyScreen/UIContainer" unique_id=1065735917]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -111.0
+offset_top = -15.5
+offset_bottom = 15.5
+grow_horizontal = 0
 grow_vertical = 2
 offset_transform_enabled = true
 text = "Create Lobby"
 
-[node name="NoLobbyLabel" type="Label" parent="UILayer/PreLobbyScreen" unique_id=206147729]
+[node name="JoinLobbyUI" type="Control" parent="UILayer/PreLobbyScreen/UIContainer" unique_id=1778030625]
+custom_minimum_size = Vector2(0, 31)
+custom_maximum_size = Vector2(-1, 50)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="LobbyCodeEdit" type="TextEdit" parent="UILayer/PreLobbyScreen/UIContainer/JoinLobbyUI" unique_id=381658159]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -15.5
+offset_right = 240.5
+offset_bottom = 15.5
+grow_vertical = 2
+placeholder_text = "Enter Room Code Here..."
+emoji_menu_enabled = false
+
+[node name="NoLobbyLabel" type="Label" parent="UILayer/PreLobbyScreen/UIContainer/JoinLobbyUI/LobbyCodeEdit" unique_id=206147729]
 visible = false
 custom_maximum_size = Vector2(250, 37)
 layout_mode = 0
-offset_left = 332.0
-offset_top = 430.0
-offset_right = 582.0
-offset_bottom = 467.0
+offset_left = 1.0
+offset_top = 37.0
+offset_right = 251.0
+offset_bottom = 74.0
 theme_override_colors/font_color = Color(1, 0, 0, 1)
 theme_override_font_sizes/font_size = 12
 text = "An error occurred. Check that the code you entered is valid."
 autowrap_mode = 3
 
-[node name="LobbyHUD" type="Control" parent="UILayer" unique_id=833785195]
+[node name="JoinLobbyButton" type="Button" parent="UILayer/PreLobbyScreen/UIContainer/JoinLobbyUI" unique_id=793895281]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -111.0
+offset_top = -15.5
+offset_bottom = 15.5
+grow_horizontal = 0
+grow_vertical = 2
+text = "Join Lobby"
+
+[node name="LobbyScreen" type="Control" parent="UILayer" unique_id=833785195]
+visible = false
 layout_mode = 3
-anchors_preset = 0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("4_timmp")
+
+[node name="PlayerOptions" type="HFlowContainer" parent="UILayer/LobbyScreen" unique_id=298697270]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -224.0
+offset_top = -233.0
+offset_right = -24.0
+grow_horizontal = 0
+grow_vertical = 0
+
+[node name="CardinalOption" type="Button" parent="UILayer/LobbyScreen/PlayerOptions" unique_id=103422201]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+disabled = true
+text = "C"
+
+[node name="BlueJayOption" type="Button" parent="UILayer/LobbyScreen/PlayerOptions" unique_id=710525924]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+text = "B"
+
+[node name="RavenOption" type="Button" parent="UILayer/LobbyScreen/PlayerOptions" unique_id=1641902496]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 2
+text = "R"
+
+[node name="HostOptions" type="Control" parent="UILayer/LobbyScreen" unique_id=766698117]
+visible = false
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 24.0
+offset_top = -312.0
+offset_right = 224.0
+grow_vertical = 0
+
+[node name="GameModeOptions" type="OptionButton" parent="UILayer/LobbyScreen/HostOptions" unique_id=369668953]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 0
 offset_right = 40.0
-offset_bottom = 40.0
+offset_bottom = 20.0
+selected = 0
+item_count = 1
+popup/item_0/text = "Timed"
+popup/item_0/id = 0
+
+[node name="TimeSelector" type="HSlider" parent="UILayer/LobbyScreen/HostOptions" unique_id=1529737780]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_top = 54.0
+offset_bottom = 70.0
+grow_horizontal = 2
+min_value = 60.0
+max_value = 1200.0
+step = 30.0
+value = 60.0
+
+[node name="TimeLabel" type="Label" parent="UILayer/LobbyScreen/HostOptions/TimeSelector" unique_id=2129289814]
+layout_mode = 0
+offset_left = 212.0
+offset_top = -3.0
+offset_right = 281.0
+offset_bottom = 20.0
+text = "Round Duration: 01:00"
+
+[node name="LobbyIDLabel" type="Label" parent="UILayer/LobbyScreen" unique_id=1143727921]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -81.0
+offset_top = 6.0
+offset_right = -8.0
+offset_bottom = 29.0
+grow_horizontal = 0
+text = "Lobby ID:"
 
 [node name="Players" type="Node2D" parent="." unique_id=1463247971]
 script = ExtResource("2_rso6a")

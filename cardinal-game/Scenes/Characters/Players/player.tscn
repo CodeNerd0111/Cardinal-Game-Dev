@@ -45,10 +45,15 @@ animations = [{
 "loop": 1,
 "name": &"Cardinal",
 "speed": 8.0
+}, {
+"frames": [],
+"loop": 1,
+"name": &"Raven",
+"speed": 5.0
 }]
 
 [node name="Player" type="CharacterBody2D" unique_id=603982967]
-collision_mask = 63
+collision_mask = 62
 motion_mode = 1
 platform_floor_layers = 4294901776
 platform_wall_layers = 16
@@ -58,7 +63,7 @@ speed = 600.0
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1137609898]
 scale = Vector2(0.1227876, 0.12278759)
 sprite_frames = SubResource("SpriteFrames_cyu1i")
-animation = &"Blue Jay"
+animation = &"Cardinal"
 script = ExtResource("3_3wbv4")
 metadata/_custom_type_script = "uid://dqpkvnosbpdvd"
 
@@ -84,7 +89,7 @@ metadata/_custom_type_script = "uid://fcoih1ax5dcs"
 script = ExtResource("3_2pfss")
 broadcast = 2
 node_path = NodePath("..")
-properties = PackedStringArray("global_position")
+properties = PackedStringArray("global_position", "bird_type")
 interpolated = true
 interpolation_speed = 30.0
 extrapolated = false
