@@ -1,41 +1,40 @@
 extends Control
 
-@onready var LobbyCodeInput: TextEdit = $LobbyCodeEdit
-@onready var JoinLobbyButton: Button = $JoinLobbyButton
-@onready var CreateLobbyButton: Button = $CreateLobbyButton
-@onready var NoLobbyAlert: Label = $NoLobbyLabel
+@onready var player_options = $PlayerOptions
+@onready var host_options = $HostOptions
+@onready var game_mode_selector = $HostOptions/GameModeOptions
+@onready var time_duration_selector = $HostOptions/TimeSelector
+@onready var time_duration_label = $HostOptions/TimeSelector/TimeLabel
+@onready var lobby_label = $LobbyIDLabel
 
 func _ready() -> void:
-	JoinLobbyButton.pressed.connect(ui_join_lobby)
-	CreateLobbyButton.pressed.connect(ui_create_lobby)
-	LobbyCodeInput.focus_entered.connect(NoLobbyAlert.hide)
+	GDSync.lobby_joined.connect(init)
+	GDSync.host_changed.connect(host_changed)
+	for index in range(player_options.get_child_count()):
+		var bird_option_button: Button = player_options.get_child(index)
+		bird_option_button.pressed.connect(ui_player_bird_changed.bind(index))
 	
-	GDSync.connected.connect(show)
+	game_mode_selector.item_selected.connect(game_mode_selected)
 	
-	GDSync.lobby_created.connect(lobby_created)
-	GDSync.lobby_creation_failed.connect(lobby_creation_failed)
-	
-	GDSync.lobby_joined.connect(lobby_joined)
-	GDSync.lobby_join_failed.connect(lobby_join_failed)
+	time_duration_selector.value_changed.connect(round_duration_changed)
 
-func ui_join_lobby() -> void:
-	GDSync.lobby_join(LobbyCodeInput.text)
+func init(lobby_name: String) -> void:
+	show()
+	lobby_label.text = "Lobby ID: %s" % lobby_name
 
-func ui_create_lobby() -> void:
-	GDSync.lobby_create(str(GDSync.get_client_id()))
+func host_changed(is_host : bool, new_host_id : int):
+	host_options.visible = is_host
+	if (is_host):
+		print("You are now the host!")
 
-func lobby_created(lobby_name: String) -> void:
-	print("Created lobby ", lobby_name)
-	GDSync.lobby_join(lobby_name)
-	hide()
+func ui_player_bird_changed(button_index: int):
+	for index in range(player_options.get_child_count()):
+		var bird_option_button: Button = player_options.get_child(index)
+		bird_option_button.disabled = button_index == index
+	Events.player_bird_changed.emit(button_index)
 
-func lobby_creation_failed(lobby_name: String, _error: int) -> void:
-	print("Failed to create lobby ", lobby_name)
+func game_mode_selected(index: int) -> void:
+	time_duration_selector.visible = index == 0
 
-func lobby_joined(lobby_name: String) -> void:
-	print("Joined lobby ", lobby_name)
-	hide()
-
-func lobby_join_failed(lobby_name: String, _error: int) -> void:
-	print("Lobby join failed ", lobby_name)
-	NoLobbyAlert.show()
+func round_duration_changed(value: int) -> void:
+	time_duration_label.text = "Round Duration: %02d:%02d" % [value/60, value%60]
