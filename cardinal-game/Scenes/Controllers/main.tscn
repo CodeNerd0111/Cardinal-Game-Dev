@@ -6,9 +6,41 @@
 [ext_resource type="Script" uid="uid://dle1g6ow463va" path="res://Scenes/UI/loading_screen.gd" id="2_timmp"]
 [ext_resource type="PackedScene" uid="uid://b42jqg20ohlc1" path="res://Scenes/Characters/Players/player.tscn" id="3_ll7h1"]
 [ext_resource type="Script" uid="uid://dwsql6gjjgbse" path="res://Scenes/UI/lobby_screen.gd" id="4_timmp"]
+[ext_resource type="Script" uid="uid://qryk866qg7ik" path="res://Scenes/Controllers/coin_spawner.gd" id="7_yuvso"]
+[ext_resource type="Script" uid="uid://xe2loijthdk6" path="res://addons/GD-Sync/Scripts/Types/NodeInstantiator.gd" id="8_vn5g2"]
+[ext_resource type="PackedScene" uid="uid://be3hg1ojr14oi" path="res://Scenes/Characters/coin.tscn" id="9_p3hi5"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_s023m"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_r21d1"]
+normal = Vector2(0, 1)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_yapiq"]
+normal = Vector2(1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_4qt4r"]
+normal = Vector2(-1, 0)
 
 [node name="main" type="Node" unique_id=345240201]
 script = ExtResource("1_hagpg")
+
+[node name="WorldBorders" type="StaticBody2D" parent="." unique_id=554706081]
+collision_layer = 16
+collision_mask = 63
+
+[node name="BottomBorder" type="CollisionShape2D" parent="WorldBorders" unique_id=155427815]
+position = Vector2(3456, 1944)
+shape = SubResource("WorldBoundaryShape2D_s023m")
+
+[node name="TopBorder" type="CollisionShape2D" parent="WorldBorders" unique_id=1404906058]
+shape = SubResource("WorldBoundaryShape2D_r21d1")
+
+[node name="LeftBorder" type="CollisionShape2D" parent="WorldBorders" unique_id=1661736485]
+shape = SubResource("WorldBoundaryShape2D_yapiq")
+
+[node name="RightBorder" type="CollisionShape2D" parent="WorldBorders" unique_id=1461373252]
+position = Vector2(3456, 1944)
+shape = SubResource("WorldBoundaryShape2D_4qt4r")
 
 [node name="UILayer" type="CanvasLayer" parent="." unique_id=119569144]
 
@@ -234,4 +266,15 @@ player_scene = ExtResource("3_ll7h1")
 
 [node name="Enemies" type="Node2D" parent="." unique_id=1737978975]
 
-[node name="Coins" type="Node2D" parent="." unique_id=1032387696]
+[node name="Coins" type="Node2D" parent="." unique_id=1032387696 node_paths=PackedStringArray("coin_instantiator")]
+script = ExtResource("7_yuvso")
+coin_instantiator = NodePath("CoinInstantiator")
+
+[node name="CoinInstantiator" type="Node" parent="Coins" unique_id=847761357]
+script = ExtResource("8_vn5g2")
+target_location = NodePath("")
+scene = ExtResource("9_p3hi5")
+replicate_on_join = true
+sync_starting_changes = true
+excluded_properties = PackedStringArray()
+metadata/_custom_type_script = "uid://xe2loijthdk6"
