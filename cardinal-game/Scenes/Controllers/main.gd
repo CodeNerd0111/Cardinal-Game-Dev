@@ -7,6 +7,7 @@ func _ready() -> void:
 	GDSync.start_multiplayer()
 	
 	Globals.state = Globals.GAME_STATES.LOADING
+	Events.start_game.connect(start_game)
 
 func connected() -> void:
 	Globals.state = Globals.GAME_STATES.TITLE
@@ -18,5 +19,5 @@ func connection_failed(error: int) -> void:
 		ENUMS.CONNECTION_FAILED.TIMEOUT:
 			push_error("Unable to connect, please check your internet connection.")
 
-func start_game(game_mode: Globals.GAME_MODES, duration: float):
+func start_game(_game_mode: Globals.GAME_MODES, _duration: float):
 	Globals.state = Globals.GAME_STATES.PLAYING
