@@ -24,6 +24,7 @@ config/icon="res://icon.svg"
 
 GDSync="*uid://cgo4kiocg4a4a"
 Events="*uid://cagyv1ulwyr2d"
+Globals="*uid://cwf6wddixyecn"
 
 [editor_plugins]
 

@@ -13,7 +13,6 @@ script = ExtResource("1_hagpg")
 [node name="UILayer" type="CanvasLayer" parent="." unique_id=119569144]
 
 [node name="LoadingScreen" type="Control" parent="UILayer" unique_id=116449031]
-visible = false
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -176,11 +175,22 @@ offset_top = -312.0
 offset_right = 224.0
 grow_vertical = 0
 
+[node name="BeginMatchButton" type="Button" parent="UILayer/LobbyScreen/HostOptions" unique_id=1849903101]
+custom_minimum_size = Vector2(0, 31)
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_right = -96.0
+offset_bottom = 31.0
+grow_horizontal = 2
+text = "Begin Match"
+
 [node name="GameModeOptions" type="OptionButton" parent="UILayer/LobbyScreen/HostOptions" unique_id=369668953]
 custom_minimum_size = Vector2(200, 0)
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 20.0
+offset_top = 44.0
+offset_right = 200.0
+offset_bottom = 75.0
 selected = 0
 item_count = 1
 popup/item_0/text = "Timed"
@@ -190,8 +200,8 @@ popup/item_0/id = 0
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
-offset_top = 54.0
-offset_bottom = 70.0
+offset_top = 98.0
+offset_bottom = 114.0
 grow_horizontal = 2
 min_value = 60.0
 max_value = 1200.0
