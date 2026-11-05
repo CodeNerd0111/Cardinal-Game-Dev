@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://dle1g6ow463va" path="res://Scenes/UI/loading_screen.gd" id="2_timmp"]
 [ext_resource type="PackedScene" uid="uid://b42jqg20ohlc1" path="res://Scenes/Characters/Players/player.tscn" id="3_ll7h1"]
 [ext_resource type="Script" uid="uid://dwsql6gjjgbse" path="res://Scenes/UI/lobby_screen.gd" id="4_timmp"]
+[ext_resource type="PackedScene" uid="uid://be3hg1ojr14oi" path="res://Scenes/Characters/coin.tscn" id="7_yuvso"]
 
 [node name="main" type="Node" unique_id=345240201]
 script = ExtResource("1_hagpg")
@@ -225,3 +226,6 @@ player_scene = ExtResource("3_ll7h1")
 [node name="Enemies" type="Node2D" parent="." unique_id=1737978975]
 
 [node name="Coins" type="Node2D" parent="." unique_id=1032387696]
+
+[node name="Coin" parent="Coins" unique_id=994933181 instance=ExtResource("7_yuvso")]
+position = Vector2(504, 305)

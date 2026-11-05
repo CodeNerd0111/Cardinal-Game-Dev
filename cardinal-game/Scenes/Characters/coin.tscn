@@ -1,3 +1,77 @@
 [gd_scene format=3 uid="uid://be3hg1ojr14oi"]
 
+[ext_resource type="Texture2D" uid="uid://ct437lc15ife1" path="res://Assets/Coin.svg" id="1_2e3mo"]
+[ext_resource type="Script" uid="uid://cofugv2v6ssv5" path="res://addons/GD-Sync/Scripts/Types/SynchronizedAnimationPlayer.gd" id="2_hr22i"]
+[ext_resource type="Script" uid="uid://fcoih1ax5dcs" path="res://addons/GD-Sync/Scripts/Types/PropertySynchronizer.gd" id="3_xsrr8"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0hx8c"]
+radius = 24.0
+
+[sub_resource type="Animation" id="Animation_xsrr8"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0.065972224, 0.065972224)]
+}
+
+[sub_resource type="Animation" id="Animation_keyye"]
+resource_name = "breathing"
+loop_mode = 2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(0.065972224, 0.065972224), Vector2(0.072, 0.072)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_3v6n5"]
+_data = {
+&"RESET": SubResource("Animation_xsrr8"),
+&"breathing": SubResource("Animation_keyye")
+}
+
 [node name="Coin" type="Node2D" unique_id=994933181]
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1430709293]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1716837718]
+position = Vector2(0, -1)
+scale = Vector2(1.04, 1.04)
+shape = SubResource("CircleShape2D_0hx8c")
+
+[node name="Sprite2D" type="Sprite2D" parent="Area2D" unique_id=1176462820]
+position = Vector2(2.9999998, -1)
+scale = Vector2(0.065972224, 0.065972224)
+texture = ExtResource("1_2e3mo")
+
+[node name="SynchronizedAnimationPlayer" type="AnimationPlayer" parent="Area2D" unique_id=1167462038]
+libraries/ = SubResource("AnimationLibrary_3v6n5")
+autoplay = &"breathing"
+script = ExtResource("2_hr22i")
+metadata/_custom_type_script = "uid://cofugv2v6ssv5"
+
+[node name="PropertySynchronizer" type="Node" parent="Area2D" unique_id=2140528682]
+script = ExtResource("3_xsrr8")
+refresh_rate = 5
+node_path = NodePath("../..")
+properties = PackedStringArray("global_position")
+interpolated = false
+interpolation_speed = 1.0
+extrapolation = null
+extrapolated = false
+max_extrapolation_time = 0.2
+metadata/_custom_type_script = "uid://fcoih1ax5dcs"
