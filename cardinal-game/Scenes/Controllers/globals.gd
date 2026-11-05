@@ -14,4 +14,6 @@ enum GAME_STATES {
 	LOADING
 }
 
-@onready var state: GAME_STATES
+var state: GAME_STATES
+
+var game_time: float

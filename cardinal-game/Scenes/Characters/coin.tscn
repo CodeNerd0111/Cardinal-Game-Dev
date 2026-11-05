@@ -1,3 +1,8 @@
 [gd_scene format=3 uid="uid://be3hg1ojr14oi"]
 
+[ext_resource type="Texture2D" uid="uid://c1gs32f3hbb8b" path="res://icon.svg" id="1_2e3mo"]
+
 [node name="Coin" type="Node2D" unique_id=994933181]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=678313945]
+texture = ExtResource("1_2e3mo")
