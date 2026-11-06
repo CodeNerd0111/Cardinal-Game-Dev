@@ -3,7 +3,6 @@ extends CellRandomizer
 @export var coin_instantiator: NodeInstantiator
 
 @onready var spawn_timer: Timer = Timer.new()
-var coins: Array[Node2D] = []
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -18,10 +17,16 @@ func start_game(_game_type: Globals.GAME_MODES, _duration: float) -> void:
 func spawn_coins(n: int) -> void:
 	if !GDSync.is_host():
 		return
-	var new_coin_positions = get_random_positions(n, coins)
+	var new_coin_positions = get_random_positions(n, get_all_coins())
 	for pos in new_coin_positions:
 		var coin: Node2D = coin_instantiator.instantiate_node()
 		coin.position.x = pos.x
 		coin.position.y = pos.y
-		coins.append(coin)
 	spawn_timer.start(randf_range(4, 10))
+
+func get_all_coins() -> Array[Node2D]:
+	var coins: Array[Node2D] = []
+	for child in get_children():
+		if child.is_in_group("coin"):
+			coins.append(child)
+	return coins

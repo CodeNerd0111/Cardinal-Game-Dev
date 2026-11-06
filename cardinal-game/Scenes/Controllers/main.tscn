@@ -263,6 +263,7 @@ grow_horizontal = 0
 text = "Lobby ID:"
 
 [node name="GameScreen" type="Control" parent="UILayer" unique_id=1542447190]
+visible = false
 layout_mode = 3
 anchors_preset = 0
 offset_right = 1152.0
@@ -292,7 +293,8 @@ coin_instantiator = NodePath("CoinInstantiator")
 
 [node name="CoinInstantiator" type="Node" parent="Coins" unique_id=847761357]
 script = ExtResource("8_vn5g2")
-target_location = NodePath("")
+spawn_type = 0
+target_location = NodePath("..")
 scene = ExtResource("9_p3hi5")
 replicate_on_join = true
 sync_starting_changes = true

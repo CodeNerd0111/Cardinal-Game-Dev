@@ -45,7 +45,7 @@ _data = {
 &"breathing": SubResource("Animation_keyye")
 }
 
-[node name="Coin" type="Node2D" unique_id=994933181]
+[node name="Coin" type="Node2D" unique_id=994933181 groups=["coin"]]
 script = ExtResource("1_keyye")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1430709293]
