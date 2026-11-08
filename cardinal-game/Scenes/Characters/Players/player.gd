@@ -8,7 +8,7 @@ extends CharacterBody2D
 @export var bird_type: String
 var bird_direction: int = 1
 
-var bird_types: Array[String] = ["Cardinal", "Blue Jay", "Raven"]
+var bird_types: Array[String] = ["Cardinal", "Blue Jay", "Crow"]
 
 func _ready() -> void:
 	GDSync.connect_gdsync_owner_changed(self, owner_changed)
