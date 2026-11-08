@@ -10,5 +10,5 @@ func _ready() -> void:
 func collected(body: Node2D) -> void:
 	if !GDSync.is_gdsync_owner(body):
 		return
-	Events.coin_collected.emit()
 	GDSync.call_func_all(queue_free)
+	Events.coin_collected.emit(self)
