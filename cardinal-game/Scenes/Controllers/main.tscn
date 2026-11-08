@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://68hngfbe8ori" path="res://Scenes/Controllers/main.gd" id="1_hagpg"]
 [ext_resource type="Script" uid="uid://bsydjptq0wdnj" path="res://Scenes/UI/pre_lobby_screen.gd" id="2_ll7h1"]
+[ext_resource type="Texture2D" uid="uid://qvdvkaaja1ga" path="res://Assets/Grid-3889232584.png" id="2_ofwfd"]
 [ext_resource type="Script" uid="uid://biodel7xugwxh" path="res://Scenes/Controllers/player_spawner.gd" id="2_rso6a"]
 [ext_resource type="Script" uid="uid://dle1g6ow463va" path="res://Scenes/UI/loading_screen.gd" id="2_timmp"]
 [ext_resource type="PackedScene" uid="uid://b42jqg20ohlc1" path="res://Scenes/Characters/Players/player.tscn" id="3_ll7h1"]
@@ -25,6 +26,11 @@ normal = Vector2(-1, 0)
 [node name="main" type="Node" unique_id=345240201]
 script = ExtResource("1_hagpg")
 metadata/_edit_horizontal_guides_ = [-312.0]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1801838700]
+position = Vector2(1728, 972)
+scale = Vector2(1.728, 1.7295374)
+texture = ExtResource("2_ofwfd")
 
 [node name="WorldBorders" type="StaticBody2D" parent="." unique_id=554706081]
 collision_layer = 16
