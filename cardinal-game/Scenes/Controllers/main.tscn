@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://dle1g6ow463va" path="res://Scenes/UI/loading_screen.gd" id="2_timmp"]
 [ext_resource type="PackedScene" uid="uid://b42jqg20ohlc1" path="res://Scenes/Characters/Players/player.tscn" id="3_ll7h1"]
 [ext_resource type="Script" uid="uid://dwsql6gjjgbse" path="res://Scenes/UI/lobby_screen.gd" id="4_timmp"]
+[ext_resource type="Script" uid="uid://41ls64ysqyja" path="res://Scenes/UI/game_screen.gd" id="5_p3hi5"]
 [ext_resource type="Script" uid="uid://qryk866qg7ik" path="res://Scenes/Controllers/coin_spawner.gd" id="7_yuvso"]
 [ext_resource type="Script" uid="uid://xe2loijthdk6" path="res://addons/GD-Sync/Scripts/Types/NodeInstantiator.gd" id="8_vn5g2"]
 [ext_resource type="PackedScene" uid="uid://be3hg1ojr14oi" path="res://Scenes/Characters/coin.tscn" id="9_p3hi5"]
@@ -23,6 +24,7 @@ normal = Vector2(-1, 0)
 
 [node name="main" type="Node" unique_id=345240201]
 script = ExtResource("1_hagpg")
+metadata/_edit_horizontal_guides_ = [-312.0]
 
 [node name="WorldBorders" type="StaticBody2D" parent="." unique_id=554706081]
 collision_layer = 16
@@ -260,6 +262,26 @@ offset_bottom = 29.0
 grow_horizontal = 0
 text = "Lobby ID:"
 
+[node name="GameScreen" type="Control" parent="UILayer" unique_id=1542447190]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+script = ExtResource("5_p3hi5")
+
+[node name="CoinLabel" type="Label" parent="UILayer/GameScreen" unique_id=513422612]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -109.0
+offset_top = 9.0
+offset_right = -13.0
+offset_bottom = 32.0
+grow_horizontal = 0
+text = "Coins: 0"
+
 [node name="Players" type="Node2D" parent="." unique_id=1463247971]
 script = ExtResource("2_rso6a")
 player_scene = ExtResource("3_ll7h1")
@@ -272,7 +294,8 @@ coin_instantiator = NodePath("CoinInstantiator")
 
 [node name="CoinInstantiator" type="Node" parent="Coins" unique_id=847761357]
 script = ExtResource("8_vn5g2")
-target_location = NodePath("")
+spawn_type = 0
+target_location = NodePath("..")
 scene = ExtResource("9_p3hi5")
 replicate_on_join = true
 sync_starting_changes = true

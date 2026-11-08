@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://be3hg1ojr14oi"]
 
 [ext_resource type="Texture2D" uid="uid://ct437lc15ife1" path="res://Assets/Coin.svg" id="1_2e3mo"]
+[ext_resource type="Script" uid="uid://bdrdgh5l46dm5" path="res://Scenes/Characters/coin.gd" id="1_keyye"]
 [ext_resource type="Script" uid="uid://cofugv2v6ssv5" path="res://addons/GD-Sync/Scripts/Types/SynchronizedAnimationPlayer.gd" id="2_hr22i"]
 [ext_resource type="Script" uid="uid://fcoih1ax5dcs" path="res://addons/GD-Sync/Scripts/Types/PropertySynchronizer.gd" id="3_xsrr8"]
 
@@ -44,9 +45,11 @@ _data = {
 &"breathing": SubResource("Animation_keyye")
 }
 
-[node name="Coin" type="Node2D" unique_id=994933181]
+[node name="Coin" type="Node2D" unique_id=994933181 groups=["coin"]]
+script = ExtResource("1_keyye")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1430709293]
+collision_layer = 8
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1716837718]
 position = Vector2(0, -1)
