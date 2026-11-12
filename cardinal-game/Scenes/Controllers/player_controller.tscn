@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://budpsbydwwxyr"]
+
+[ext_resource type="Script" uid="uid://biodel7xugwxh" path="res://Scripts/Controllers/player_spawner.gd" id="1_j3734"]
+[ext_resource type="PackedScene" uid="uid://b42jqg20ohlc1" path="res://Scenes/Characters/Players/cardinal.tscn" id="2_syu87"]
+[ext_resource type="PackedScene" uid="uid://c5yq1sopsc8jy" path="res://Scenes/Characters/Players/blue_jay.tscn" id="3_w2kbn"]
+[ext_resource type="PackedScene" uid="uid://bx6ad8pubigy0" path="res://Scenes/Characters/Players/crow.tscn" id="4_w2kbn"]
+
+[node name="Players" type="Node2D" unique_id=1658180055]
+script = ExtResource("1_j3734")
+player_scenes = Dictionary[String, PackedScene]({
+"Blue Jay": ExtResource("3_w2kbn"),
+"Cardinal": ExtResource("2_syu87"),
+"Crow": ExtResource("4_w2kbn")
+})
