@@ -10,8 +10,6 @@ func _ready() -> void:
 	create_lobby_button.pressed.connect(ui_create_lobby)
 	lobby_code_input.focus_entered.connect(no_lobby_alert.hide)
 	
-	GDSync.connected.connect(show)
-	
 	GDSync.lobby_created.connect(lobby_created)
 	GDSync.lobby_creation_failed.connect(lobby_creation_failed)
 	
@@ -37,11 +35,8 @@ func ui_create_lobby() -> void:
 	GDSync.lobby_create(str(GDSync.get_client_id()))
 
 func lobby_created(lobby_name: String) -> void:
-	if Globals.state != Globals.GAME_STATES.TITLE:
-		return
 	GDSync.lobby_join(lobby_name)
 	GDSync.lobby_set_tag("in_lobby", true)
-	GDSync.lobby_created.disconnect(lobby_created)
 
 func lobby_creation_failed(lobby_name: String, _error: int) -> void:
 	join_lobby_button.disabled = false
@@ -49,9 +44,7 @@ func lobby_creation_failed(lobby_name: String, _error: int) -> void:
 	print("Failed to create lobby ", lobby_name)
 
 func lobby_joined(_lobby_name: String) -> void:
-	Globals.state = Globals.GAME_STATES.LOBBY
-	hide()
-	GDSync.lobby_joined.disconnect(lobby_joined)
+	get_tree().change_scene_to_file("res://Scenes/Root/lobby.tscn")
 
 func lobby_join_failed(lobby_name: String = "", _error: int = 0) -> void:
 	join_lobby_button.disabled = false

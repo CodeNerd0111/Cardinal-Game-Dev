@@ -1,0 +1,47 @@
+[gd_scene format=3 uid="uid://c5yq1sopsc8jy"]
+
+[ext_resource type="Script" uid="uid://dma2i8aopg8ac" path="res://Scripts/Behaviors/Characters/Players/blue_jay.gd" id="1_06v6d"]
+[ext_resource type="SpriteFrames" uid="uid://wxqxt4ckt80r" path="res://Assets/bird_sprite_frames.tres" id="2_1x5xq"]
+[ext_resource type="Script" uid="uid://dqpkvnosbpdvd" path="res://addons/GD-Sync/Scripts/Types/SynchronizedAnimatedSprite2D.gd" id="3_gkorj"]
+[ext_resource type="Script" uid="uid://fcoih1ax5dcs" path="res://addons/GD-Sync/Scripts/Types/PropertySynchronizer.gd" id="4_m3juw"]
+
+[node name="BlueJay" type="CharacterBody2D" unique_id=1822875282]
+collision_mask = 62
+script = ExtResource("1_06v6d")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1889929576]
+scale = Vector2(0.1227876, 0.12278759)
+sprite_frames = ExtResource("2_1x5xq")
+animation = &"Blue Jay"
+flip_h = true
+script = ExtResource("3_gkorj")
+metadata/_custom_type_script = "uid://dqpkvnosbpdvd"
+
+[node name="CollisionShape2D" type="CollisionPolygon2D" parent="." unique_id=945417509]
+position = Vector2(0, 2)
+polygon = PackedVector2Array(49, 20, -13, 20, -60, -1, -52, -20)
+
+[node name="PropertySynchronizer" type="Node" parent="CollisionShape2D" unique_id=204807605]
+script = ExtResource("4_m3juw")
+broadcast = 2
+node_path = NodePath("..")
+properties = PackedStringArray("scale")
+interpolated = false
+interpolation_speed = 30.0
+extrapolation = null
+extrapolated = false
+max_extrapolation_time = 0.2
+metadata/_custom_type_script = "uid://fcoih1ax5dcs"
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=133303110]
+
+[node name="PropertySynchronizer" type="Node" parent="." unique_id=982480552]
+script = ExtResource("4_m3juw")
+broadcast = 2
+node_path = NodePath("..")
+properties = PackedStringArray("global_position")
+interpolated = true
+interpolation_speed = 30.0
+extrapolated = false
+max_extrapolation_time = 0.2
+metadata/_custom_type_script = "uid://fcoih1ax5dcs"

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://qvdvkaaja1ga"
-path="res://.godot/imported/Grid-3889232584.png-4634e2c3110266aa4b2c7ae41ed77efb.ctex"
+uid="uid://c85uj1rcd63nw"
+path="res://.godot/imported/forest.jpg-e8227bff3478320ec99bf632637d83bb.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Grid-3889232584.png"
-dest_files=["res://.godot/imported/Grid-3889232584.png-4634e2c3110266aa4b2c7ae41ed77efb.ctex"]
+source_file="res://Assets/forest.jpg"
+dest_files=["res://.godot/imported/forest.jpg-e8227bff3478320ec99bf632637d83bb.ctex"]
 
 [params]
 

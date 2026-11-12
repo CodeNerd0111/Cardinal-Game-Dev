@@ -8,9 +8,6 @@ extends CellRandomizer
 func _ready() -> void:
 	initialize_grid(Vector2(Globals.AREA_WIDTH, Globals.AREA_HEIGHT), Vector2(8, 5), Vector2(50, 50))
 	add_child(spawn_timer)
-	Events.start_game.connect(start_game)
-
-func start_game(_game_type: Globals.GAME_MODES, _duration: float) -> void:
 	spawn_timer.timeout.connect(spawn_coins.bind(GDSync.lobby_get_player_count()))
 	spawn_coins(GDSync.lobby_get_player_count())
 

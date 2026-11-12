@@ -16,7 +16,7 @@ uniqueUsername=false
 [application]
 
 config/name="Bird Bash"
-run/main_scene="uid://bvvk6oiosfxhl"
+run/main_scene="uid://cqi73fef4cpw0"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
