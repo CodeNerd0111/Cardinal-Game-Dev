@@ -6,6 +6,7 @@ var _collision_shape: CollisionPolygon2D
 var _camera: Camera2D
 
 var base_speed: float = 600
+var acceleration: Vector2 = Vector2(3000, 6000)
 var bird_direction: int = 1
 var speed_multiplier: float = 1
 
@@ -17,7 +18,7 @@ func _ready() -> void:
 	GDSync.connect_gdsync_owner_changed(self, owner_changed)
 	Events.coin_collected.connect(coin_collected)
 
-func owner_changed(owner_id: int):
+func owner_changed(owner_id: int) -> void:
 	var is_owner: bool = GDSync.is_gdsync_owner(self)
 	_camera.enabled = is_owner
 	GDSync.player_set_data("coins", 0)
@@ -26,7 +27,7 @@ func _physics_process(delta: float) -> void:
 	if !GDSync.is_gdsync_owner(self):
 		return
 	
-	calculate_velocity()
+	calculate_velocity(delta)
 	get_bird_direction()
 	_animated_sprite.flip_h = bird_direction == 1
 	_collision_shape.scale.x = bird_direction
@@ -34,16 +35,19 @@ func _physics_process(delta: float) -> void:
 	for i in get_slide_collision_count():
 		var collision = get_slide_collision(i)
 
-func calculate_velocity() -> Vector2:
+func calculate_velocity(delta: float) -> Vector2:
 	var input_dir = Input.get_vector("Fly Left", "Fly Right", "Fly Up", "Fly Down")
-	velocity = input_dir.normalized() * base_speed * speed_multiplier
+	var target_velocity: Vector2 = input_dir.normalized() * base_speed * speed_multiplier
+	velocity.x = move_toward(velocity.x, target_velocity.x, acceleration.x * delta)
+	velocity.y = move_toward(velocity.y, target_velocity.y, acceleration.y * delta)
 	return velocity
 
 # -1 for Left, 1 for Right
 func get_bird_direction() -> int:
-	if (velocity.x > 0):
+	var input_dir = Input.get_vector("Fly Left", "Fly Right", "Fly Up", "Fly Down")
+	if (input_dir.x > 0):
 		bird_direction = -1
-	elif (velocity.x < 0):
+	elif (input_dir.x < 0):
 		bird_direction = 1
 	return bird_direction
 
