@@ -4,7 +4,6 @@ extends Control
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	Events.start_game.connect(func(_gm,_d): show())
 	GDSync.player_data_changed.connect(update_scoreboard)
 
 func update_scoreboard(client_id: int, key: String, value: Variant) -> void:

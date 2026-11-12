@@ -13,8 +13,8 @@ var bird_types: Array[String] = ["Cardinal", "Blue Jay", "Crow"]
 func _ready() -> void:
 	GDSync.connect_gdsync_owner_changed(self, owner_changed)
 	Events.player_bird_changed.connect(change_bird_type)
-	Events.start_game.connect(start_game)
 	Events.coin_collected.connect(coin_collected)
+	GDSync.player_set_data("coins", 0)
 
 func owner_changed(owner_id: int):
 	var is_owner: bool = GDSync.is_gdsync_owner(self)
@@ -52,8 +52,6 @@ func change_bird_type(bird_type_id: int) -> void:
 	if GDSync.is_gdsync_owner(self):
 		bird_type = bird_types[bird_type_id]
 
-func start_game(_game_mode: Globals.GAME_MODES, _duration: float) -> void:
-	GDSync.player_set_data("coins", 0)
 
 func coin_collected(_coin: Node2D):
 	# Will be different for crow...

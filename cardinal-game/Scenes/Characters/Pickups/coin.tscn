@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://be3hg1ojr14oi"]
 
 [ext_resource type="Texture2D" uid="uid://ct437lc15ife1" path="res://Assets/Coin.svg" id="1_2e3mo"]
-[ext_resource type="Script" uid="uid://bdrdgh5l46dm5" path="res://Scenes/Characters/coin.gd" id="1_keyye"]
+[ext_resource type="Script" uid="uid://bdrdgh5l46dm5" path="res://Scripts/Behaviors/Characters/coin.gd" id="1_keyye"]
 [ext_resource type="Script" uid="uid://cofugv2v6ssv5" path="res://addons/GD-Sync/Scripts/Types/SynchronizedAnimationPlayer.gd" id="2_hr22i"]
 [ext_resource type="Script" uid="uid://fcoih1ax5dcs" path="res://addons/GD-Sync/Scripts/Types/PropertySynchronizer.gd" id="3_xsrr8"]
 

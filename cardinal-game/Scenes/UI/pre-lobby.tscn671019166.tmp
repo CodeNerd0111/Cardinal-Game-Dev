@@ -1,0 +1,121 @@
+[gd_scene format=3 uid="uid://duverxmhgm3dp"]
+
+[ext_resource type="Script" uid="uid://bsydjptq0wdnj" path="res://Scenes/UI/pre_lobby_screen.gd" id="1_7acw7"]
+[ext_resource type="Script" uid="uid://dle1g6ow463va" path="res://Scenes/UI/loading_screen.gd" id="2_kwn77"]
+
+[node name="PreLobby" type="Node" unique_id=1729721156]
+
+[node name="UILayer" type="CanvasLayer" parent="." unique_id=878172507]
+
+[node name="LoadingScreen" type="Control" parent="UILayer" unique_id=210379357]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_kwn77")
+
+[node name="Label" type="Label" parent="UILayer/LoadingScreen" unique_id=2037612370]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -37.5
+offset_top = -11.5
+offset_right = 37.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Connecting to Server..."
+
+[node name="PreLobbyScreen" type="Control" parent="UILayer" unique_id=667730852]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_7acw7")
+
+[node name="UIContainer" type="Control" parent="UILayer/PreLobbyScreen" unique_id=567324314]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -232.5
+offset_top = -7.0
+offset_right = 232.5
+offset_bottom = 152.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CreateLobbyButton" type="Button" parent="UILayer/PreLobbyScreen/UIContainer" unique_id=505270242]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -111.0
+offset_top = -15.5
+offset_bottom = 15.5
+grow_horizontal = 0
+grow_vertical = 2
+offset_transform_enabled = true
+text = "Create Lobby"
+
+[node name="JoinLobbyUI" type="Control" parent="UILayer/PreLobbyScreen/UIContainer" unique_id=1430949290]
+custom_minimum_size = Vector2(0, 31)
+custom_maximum_size = Vector2(-1, 50)
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="LobbyCodeEdit" type="TextEdit" parent="UILayer/PreLobbyScreen/UIContainer/JoinLobbyUI" unique_id=1913776326]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -15.5
+offset_right = 240.5
+offset_bottom = 15.5
+grow_vertical = 2
+placeholder_text = "Enter Room Code Here..."
+emoji_menu_enabled = false
+
+[node name="NoLobbyLabel" type="Label" parent="UILayer/PreLobbyScreen/UIContainer/JoinLobbyUI/LobbyCodeEdit" unique_id=140630361]
+visible = false
+custom_maximum_size = Vector2(250, 37)
+layout_mode = 0
+offset_left = 1.0
+offset_top = 37.0
+offset_right = 251.0
+offset_bottom = 74.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_font_sizes/font_size = 12
+text = "An error occurred. Check that the code you entered is valid."
+autowrap_mode = 3
+
+[node name="JoinLobbyButton" type="Button" parent="UILayer/PreLobbyScreen/UIContainer/JoinLobbyUI" unique_id=1439638203]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -111.0
+offset_top = -15.5
+offset_bottom = 15.5
+grow_horizontal = 0
+grow_vertical = 2
+text = "Join Lobby"
