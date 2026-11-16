@@ -12,7 +12,7 @@ platform_floor_layers = 4294901776
 platform_wall_layers = 16
 script = ExtResource("1_n60nj")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1137609898]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1946500955]
 scale = Vector2(0.1227876, 0.12278759)
 sprite_frames = ExtResource("2_5fn81")
 animation = &"Cardinal"
@@ -20,29 +20,17 @@ flip_h = true
 script = ExtResource("3_07pmr")
 metadata/_custom_type_script = "uid://dqpkvnosbpdvd"
 
-[node name="CollisionShape2D" type="CollisionPolygon2D" parent="." unique_id=283380896]
+[node name="CollisionShape2D" type="CollisionPolygon2D" parent="." unique_id=1099393147]
 position = Vector2(0, 2)
 polygon = PackedVector2Array(49, 20, -13, 20, -60, -1, -52, -20)
 
-[node name="PropertySynchronizer" type="Node" parent="CollisionShape2D" unique_id=468109040]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=2116665596]
+
+[node name="PropertySynchronizer" type="Node" parent="." unique_id=737277942]
 script = ExtResource("4_2inmq")
 broadcast = 2
 node_path = NodePath("..")
-properties = PackedStringArray("scale")
-interpolated = false
-interpolation_speed = 30.0
-extrapolation = null
-extrapolated = false
-max_extrapolation_time = 0.2
-metadata/_custom_type_script = "uid://fcoih1ax5dcs"
-
-[node name="Camera2D" type="Camera2D" parent="." unique_id=2096467476]
-
-[node name="PropertySynchronizer" type="Node" parent="." unique_id=536212141]
-script = ExtResource("4_2inmq")
-broadcast = 2
-node_path = NodePath("..")
-properties = PackedStringArray("global_position")
+properties = PackedStringArray("global_position", "sprite_rotation", "bird_direction")
 interpolated = true
 interpolation_speed = 30.0
 extrapolated = false

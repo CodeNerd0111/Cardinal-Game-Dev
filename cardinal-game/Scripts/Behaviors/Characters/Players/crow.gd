@@ -2,12 +2,13 @@ extends Player
 
 func _ready() -> void:
 	super()
+	bird_type = "Crow"
 
-func _physics_process(_delta: float) -> void:
-	super(_delta)
+func _physics_process(delta: float) -> void:
+	super(delta)
 
-func _process(_delta: float) -> void:
-	_animated_sprite.play_synced("Crow")
+func _process(delta: float) -> void:
+	super(delta)
 
 func get_coin_value(_coin: Node2D) -> int:
 	return 1

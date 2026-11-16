@@ -21,18 +21,6 @@ metadata/_custom_type_script = "uid://dqpkvnosbpdvd"
 position = Vector2(0, 2)
 polygon = PackedVector2Array(49, 20, -13, 20, -60, -1, -52, -20)
 
-[node name="PropertySynchronizer" type="Node" parent="CollisionShape2D" unique_id=204807605]
-script = ExtResource("4_m3juw")
-broadcast = 2
-node_path = NodePath("..")
-properties = PackedStringArray("scale")
-interpolated = false
-interpolation_speed = 30.0
-extrapolation = null
-extrapolated = false
-max_extrapolation_time = 0.2
-metadata/_custom_type_script = "uid://fcoih1ax5dcs"
-
 [node name="Camera2D" type="Camera2D" parent="." unique_id=133303110]
 
 [node name="PropertySynchronizer" type="Node" parent="." unique_id=982480552]
