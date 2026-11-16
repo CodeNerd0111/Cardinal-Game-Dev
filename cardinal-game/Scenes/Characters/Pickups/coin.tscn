@@ -5,8 +5,14 @@
 [ext_resource type="Script" uid="uid://cofugv2v6ssv5" path="res://addons/GD-Sync/Scripts/Types/SynchronizedAnimationPlayer.gd" id="2_hr22i"]
 [ext_resource type="Script" uid="uid://fcoih1ax5dcs" path="res://addons/GD-Sync/Scripts/Types/PropertySynchronizer.gd" id="3_xsrr8"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_0hx8c"]
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_yrsdn"]
+bounce = 0.1
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_u15mm"]
 radius = 24.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_0hx8c"]
+radius = 25.0
 
 [sub_resource type="Animation" id="Animation_xsrr8"]
 length = 0.001
@@ -45,8 +51,18 @@ _data = {
 &"breathing": SubResource("Animation_keyye")
 }
 
-[node name="Coin" type="Node2D" unique_id=994933181 groups=["coin"]]
+[node name="Coin" type="RigidBody2D" unique_id=1331141607 groups=["coin"]]
+collision_layer = 0
+collision_mask = 16
+mass = 100.0
+physics_material_override = SubResource("PhysicsMaterial_yrsdn")
+lock_rotation = true
+freeze = true
 script = ExtResource("1_keyye")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=89025459]
+position = Vector2(0, -1)
+shape = SubResource("CircleShape2D_u15mm")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1430709293]
 collision_layer = 8
@@ -69,12 +85,12 @@ metadata/_custom_type_script = "uid://cofugv2v6ssv5"
 
 [node name="PropertySynchronizer" type="Node" parent="Area2D" unique_id=2140528682]
 script = ExtResource("3_xsrr8")
-refresh_rate = 5
+broadcast = 2
+process = 1
 node_path = NodePath("../..")
 properties = PackedStringArray("global_position")
-interpolated = false
-interpolation_speed = 1.0
-extrapolation = null
+interpolated = true
+interpolation_speed = 30.0
 extrapolated = false
 max_extrapolation_time = 0.2
 metadata/_custom_type_script = "uid://fcoih1ax5dcs"

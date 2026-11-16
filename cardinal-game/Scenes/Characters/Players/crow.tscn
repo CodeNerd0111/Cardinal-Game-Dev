@@ -4,9 +4,16 @@
 [ext_resource type="SpriteFrames" uid="uid://wxqxt4ckt80r" path="res://Assets/bird_sprite_frames.tres" id="2_becgc"]
 [ext_resource type="Script" uid="uid://dqpkvnosbpdvd" path="res://addons/GD-Sync/Scripts/Types/SynchronizedAnimatedSprite2D.gd" id="3_orx8u"]
 [ext_resource type="Script" uid="uid://fcoih1ax5dcs" path="res://addons/GD-Sync/Scripts/Types/PropertySynchronizer.gd" id="4_iawkn"]
+[ext_resource type="Script" uid="uid://xe2loijthdk6" path="res://addons/GD-Sync/Scripts/Types/NodeInstantiator.gd" id="5_orx8u"]
+[ext_resource type="PackedScene" uid="uid://be3hg1ojr14oi" path="res://Scenes/Characters/Pickups/coin.tscn" id="6_iawkn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8ux22"]
+size = Vector2(50, 50)
 
 [node name="Crow" type="CharacterBody2D" unique_id=670157412]
 collision_mask = 62
+platform_floor_layers = 4294967056
+platform_wall_layers = 16
 script = ExtResource("1_8ux22")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1193500125]
@@ -31,3 +38,23 @@ interpolation_speed = 30.0
 extrapolated = false
 max_extrapolation_time = 0.2
 metadata/_custom_type_script = "uid://fcoih1ax5dcs"
+
+[node name="DiveCollisionShape" type="Area2D" parent="." unique_id=663561007]
+collision_layer = 32
+collision_mask = 3
+input_pickable = false
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DiveCollisionShape" unique_id=399103952]
+position = Vector2(0, 50)
+shape = SubResource("RectangleShape2D_8ux22")
+
+[node name="CoinInstantiator" type="Node" parent="." unique_id=1159200308]
+script = ExtResource("5_orx8u")
+target_location = NodePath("")
+scene = ExtResource("6_iawkn")
+replicate_on_join = true
+sync_starting_changes = true
+excluded_properties = PackedStringArray()
+metadata/_custom_type_script = "uid://xe2loijthdk6"
