@@ -1,9 +1,9 @@
 class_name Player
 extends CharacterBody2D
 
-var _animated_sprite: SynchronizedAnimatedSprite2D
-var _collision_shape: CollisionPolygon2D
-var _camera: Camera2D
+var animated_sprite: SynchronizedAnimatedSprite2D
+var collision_shape: CollisionPolygon2D
+var camera: Camera2D
 
 var bird_direction: int = 1
 var sprite_rotation: float = 0
@@ -32,24 +32,32 @@ enum PLAYER_STATES {
 var player_state: PLAYER_STATES = PLAYER_STATES.FLYING
 
 func _ready() -> void:
-	_animated_sprite = $AnimatedSprite2D
-	_collision_shape = $CollisionShape2D
-	_camera = $Camera2D
+	animated_sprite = $AnimatedSprite2D
+	collision_shape = $CollisionShape2D
+	
+	camera = Camera2D.new()
+	add_child(camera)
+	camera.limit_bottom = Globals.AREA_HEIGHT
+	camera.limit_right = Globals.AREA_WIDTH
+	camera.limit_left = 0
+	camera.limit_top = 0
+	
 	stun_timer = Timer.new()
 	stun_timer.timeout.connect(stun_timer.stop)
 	add_child(stun_timer)
+	
 	dive_cooldown_timer = Timer.new()
 	dive_cooldown_timer.timeout.connect(dive_cooldown_timer.stop)
 	add_child(dive_cooldown_timer)
 	
-	GDSync.connect_gdsync_owner_changed(self, owner_changed)
 	GDSync.expose_var(self, "sprite_rotation")
 	GDSync.expose_var(self, "bird_direction")
+	GDSync.connect_gdsync_owner_changed(self, owner_changed)
 	Events.coin_collected.connect(coin_collected)
 
 func owner_changed(_owner_id: int) -> void:
 	var is_owner: bool = GDSync.is_gdsync_owner(self)
-	_camera.enabled = is_owner
+	camera.enabled = is_owner
 	GDSync.player_set_data("coins", 0)
 
 func _process(_delta: float) -> void:
@@ -57,13 +65,13 @@ func _process(_delta: float) -> void:
 		GDSync.sync_var(self, "sprite_rotation")
 		GDSync.sync_var(self, "bird_direction")
 	if sprite_rotation > 0:
-		_animated_sprite.frame = dive_animation_frame
+		animated_sprite.frame = dive_animation_frame
 	else:
-		_animated_sprite.play_synced(bird_type)
-	_animated_sprite.flip_h = bird_direction == 1
-	_animated_sprite.rotation_degrees = sprite_rotation * bird_direction * -1
-	_collision_shape.scale.x = bird_direction
-	_collision_shape.rotation_degrees = sprite_rotation * bird_direction * -1
+		animated_sprite.play_synced(bird_type)
+	animated_sprite.flip_h = bird_direction == 1
+	animated_sprite.rotation_degrees = sprite_rotation * bird_direction * -1
+	collision_shape.scale.x = bird_direction
+	collision_shape.rotation_degrees = sprite_rotation * bird_direction * -1
 
 func _physics_process(delta: float) -> void:
 	if !GDSync.is_gdsync_owner(self):
@@ -76,7 +84,7 @@ func _physics_process(delta: float) -> void:
 	velocity = calculate_velocity(delta)
 	move_and_slide()
 	for i in get_slide_collision_count():
-		var _collision = get_slide_collision(i)
+		var collision = get_slide_collision(i)
 
 func get_state() -> PLAYER_STATES:
 	if Input.is_action_pressed("Dive") and player_state == PLAYER_STATES.FLYING and dive_cooldown_timer.is_stopped():

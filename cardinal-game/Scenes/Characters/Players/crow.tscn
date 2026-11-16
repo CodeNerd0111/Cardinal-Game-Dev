@@ -21,13 +21,11 @@ metadata/_custom_type_script = "uid://dqpkvnosbpdvd"
 position = Vector2(0, 2)
 polygon = PackedVector2Array(49, 20, -13, 20, -60, -1, -52, -20)
 
-[node name="Camera2D" type="Camera2D" parent="." unique_id=1841892821]
-
-[node name="PropertySynchronizer" type="Node" parent="." unique_id=1790978254]
+[node name="PropertySynchronizer" type="Node" parent="." unique_id=1103611584]
 script = ExtResource("4_iawkn")
 broadcast = 2
 node_path = NodePath("..")
-properties = PackedStringArray("global_position", "sprite_rotation", "bird_direction")
+properties = PackedStringArray("global_position")
 interpolated = true
 interpolation_speed = 30.0
 extrapolated = false
