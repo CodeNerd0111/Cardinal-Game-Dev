@@ -38,6 +38,7 @@ var player_state: PLAYER_STATES = PLAYER_STATES.FLYING
 
 var bash_modifiers: Dictionary
 var coin_drop_buffer_secs: float = 0.5
+var dive_stun_coin_modifier = -2
 
 func _ready() -> void:
 	animated_sprite = $AnimatedSprite2D
@@ -64,6 +65,7 @@ func _ready() -> void:
 	
 	GDSync.expose_var(self, "sprite_rotation")
 	GDSync.expose_var(self, "bird_direction")
+	GDSync.expose_var(self, "player_state")
 	GDSync.connect_gdsync_owner_changed(self, owner_changed)
 	Events.coin_collected.connect(coin_collected)
 	Events.bird_bashed.connect(bird_bashed)
@@ -78,6 +80,7 @@ func _process(_delta: float) -> void:
 	if GDSync.is_gdsync_owner(self):
 		GDSync.sync_var(self, "sprite_rotation")
 		GDSync.sync_var(self, "bird_direction")
+		GDSync.sync_var(self, "player_state")
 	if sprite_rotation > 0:
 		animated_sprite.frame = dive_animation_frame
 	else:
@@ -115,8 +118,7 @@ func get_state() -> PLAYER_STATES:
 		return PLAYER_STATES.FLYING
 	# Stunned if dive into the floor
 	if is_on_floor() and (player_state == PLAYER_STATES.DIVING or player_state == PLAYER_STATES.DIVING_RELEASE):
-		stun_timer.start(dive_stun_secs)
-		return PLAYER_STATES.STUNNED # TODO drop coins from floor dive
+		return lose_coins_or_die(dive_stun_coin_modifier)
 	else:
 		return player_state
 
@@ -198,19 +200,28 @@ func get_coin_value(_coin: Node2D) -> int:
 	return 1
 
 func hit_on_dive(body: Node2D) -> void:
-	# TODO should not hit if body has invincibility frames from stunned.
+	if body is Player and body.player_state == PLAYER_STATES.STUNNED:
+		return
 	if body != self and GDSync.is_gdsync_owner(self):
 		player_state = PLAYER_STATES.DIVING_RELEASE
 		velocity = body.global_position - global_position
 		GDSync.emit_signal_remote_all(Events.bird_bashed, GDSync.get_client_id(), GDSync.get_gdsync_owner(body), bash_modifiers)
 
-func bird_bashed(basher_id: int, bashee_id: int, modifiers: Dictionary):
+func bird_bashed(_basher_id: int, bashee_id: int, modifiers: Dictionary):
 	if GDSync.get_client_id() == bashee_id and GDSync.is_gdsync_owner(self):
-		stun_timer.start(stunned_time_secs)
-		# TODO drop more coins and die if no coins left
-		drop_coins(1)
-		GDSync.player_set_data("coins", int(GDSync.player_get_data(GDSync.get_client_id(), "coins", 0)) - 1)
-		player_state = PLAYER_STATES.STUNNED
+		player_state = lose_coins_or_die(modifiers.values().size())
+
+func lose_coins_or_die(modifier: int) -> PLAYER_STATES:
+	# TODO die if no coins left
+	var coins_to_drop = calculate_coin_drop_count(modifier)
+	drop_coins(coins_to_drop)
+	GDSync.player_set_data("coins", int(GDSync.player_get_data(GDSync.get_client_id(), "coins", 0)) - coins_to_drop)
+	stun_timer.start(stunned_time_secs)
+	return PLAYER_STATES.STUNNED
+
+func calculate_coin_drop_count(modifier: int) -> int:
+	var current_coins = int(GDSync.player_get_data(GDSync.get_client_id(), "coins", 0))
+	return min(current_coins, ceilf(current_coins / ((log(current_coins) / log(4)) - modifier)))
 
 func drop_coins(n: int):
 	for i in range(n):
