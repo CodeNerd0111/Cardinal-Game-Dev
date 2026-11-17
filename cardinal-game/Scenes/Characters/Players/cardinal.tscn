@@ -4,15 +4,19 @@
 [ext_resource type="SpriteFrames" uid="uid://wxqxt4ckt80r" path="res://Assets/bird_sprite_frames.tres" id="2_5fn81"]
 [ext_resource type="Script" uid="uid://dqpkvnosbpdvd" path="res://addons/GD-Sync/Scripts/Types/SynchronizedAnimatedSprite2D.gd" id="3_07pmr"]
 [ext_resource type="Script" uid="uid://fcoih1ax5dcs" path="res://addons/GD-Sync/Scripts/Types/PropertySynchronizer.gd" id="4_2inmq"]
+[ext_resource type="Script" uid="uid://xe2loijthdk6" path="res://addons/GD-Sync/Scripts/Types/NodeInstantiator.gd" id="5_07pmr"]
+[ext_resource type="PackedScene" uid="uid://be3hg1ojr14oi" path="res://Scenes/Characters/Pickups/coin.tscn" id="6_2inmq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cyu1i"]
+size = Vector2(50, 50)
 
 [node name="Cardinal" type="CharacterBody2D" unique_id=603982967]
 collision_mask = 62
-motion_mode = 1
 platform_floor_layers = 4294901776
 platform_wall_layers = 16
 script = ExtResource("1_n60nj")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1137609898]
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1946500955]
 scale = Vector2(0.1227876, 0.12278759)
 sprite_frames = ExtResource("2_5fn81")
 animation = &"Cardinal"
@@ -20,25 +24,11 @@ flip_h = true
 script = ExtResource("3_07pmr")
 metadata/_custom_type_script = "uid://dqpkvnosbpdvd"
 
-[node name="CollisionShape2D" type="CollisionPolygon2D" parent="." unique_id=283380896]
+[node name="CollisionShape2D" type="CollisionPolygon2D" parent="." unique_id=1099393147]
 position = Vector2(0, 2)
 polygon = PackedVector2Array(49, 20, -13, 20, -60, -1, -52, -20)
 
-[node name="PropertySynchronizer" type="Node" parent="CollisionShape2D" unique_id=468109040]
-script = ExtResource("4_2inmq")
-broadcast = 2
-node_path = NodePath("..")
-properties = PackedStringArray("scale")
-interpolated = false
-interpolation_speed = 30.0
-extrapolation = null
-extrapolated = false
-max_extrapolation_time = 0.2
-metadata/_custom_type_script = "uid://fcoih1ax5dcs"
-
-[node name="Camera2D" type="Camera2D" parent="." unique_id=2096467476]
-
-[node name="PropertySynchronizer" type="Node" parent="." unique_id=536212141]
+[node name="PropertySynchronizer" type="Node" parent="." unique_id=768369252]
 script = ExtResource("4_2inmq")
 broadcast = 2
 node_path = NodePath("..")
@@ -48,3 +38,23 @@ interpolation_speed = 30.0
 extrapolated = false
 max_extrapolation_time = 0.2
 metadata/_custom_type_script = "uid://fcoih1ax5dcs"
+
+[node name="DiveCollisionShape" type="Area2D" parent="." unique_id=1230069234]
+collision_layer = 32
+collision_mask = 3
+input_pickable = false
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DiveCollisionShape" unique_id=206200744]
+position = Vector2(0, 50)
+shape = SubResource("RectangleShape2D_cyu1i")
+
+[node name="CoinInstantiator" type="Node" parent="." unique_id=343957021]
+script = ExtResource("5_07pmr")
+target_location = NodePath("")
+scene = ExtResource("6_2inmq")
+replicate_on_join = true
+sync_starting_changes = true
+excluded_properties = PackedStringArray()
+metadata/_custom_type_script = "uid://xe2loijthdk6"
