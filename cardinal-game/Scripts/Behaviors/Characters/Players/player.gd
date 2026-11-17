@@ -32,13 +32,16 @@ var dive_stun_secs = 3
 var dive_cooldown_timer: Timer
 
 enum PLAYER_STATES {
-	FLYING, DIVING_START, DIVING, DIVING_RELEASE, STUNNED
+	FLYING, DIVING_START, DIVING, DIVING_RELEASE, STUNNED, RESPAWNING
 }
 var player_state: PLAYER_STATES = PLAYER_STATES.FLYING
 
 var bash_modifiers: Dictionary
 var coin_drop_buffer_secs: float = 0.5
 var dive_stun_coin_modifier = -2
+
+var respawn_timer: Timer
+var respawn_time_secs: int = 5
 
 func _ready() -> void:
 	animated_sprite = $AnimatedSprite2D
@@ -61,6 +64,10 @@ func _ready() -> void:
 	dive_cooldown_timer.timeout.connect(dive_cooldown_timer.stop)
 	add_child(dive_cooldown_timer)
 	
+	respawn_timer = Timer.new()
+	respawn_timer.timeout.connect(respawn_timer.stop)
+	add_child(respawn_timer)
+	
 	dive_collision_shape.body_entered.connect(hit_on_dive)
 	
 	GDSync.expose_var(self, "sprite_rotation")
@@ -75,6 +82,7 @@ func owner_changed(_owner_id: int) -> void:
 	var is_owner: bool = GDSync.is_gdsync_owner(self)
 	camera.enabled = is_owner
 	GDSync.player_set_data("coins", 0)
+	GDSync.player_set_data("falls", 0)
 
 func _process(_delta: float) -> void:
 	if GDSync.is_gdsync_owner(self):
@@ -108,19 +116,22 @@ func get_state() -> PLAYER_STATES:
 	if Input.is_action_pressed("Dive") and player_state == PLAYER_STATES.FLYING and dive_cooldown_timer.is_stopped():
 		return PLAYER_STATES.DIVING_START
 	# Stop diving when action is not pressed and is currently diving.
-	if not Input.is_action_pressed("Dive") and player_state == PLAYER_STATES.DIVING:
+	elif not Input.is_action_pressed("Dive") and player_state == PLAYER_STATES.DIVING:
 		return PLAYER_STATES.DIVING_RELEASE
 	# Set state to STUNNED if the stun timer is running
-	if not stun_timer.is_stopped():
+	elif not stun_timer.is_stopped():
 		return PLAYER_STATES.STUNNED
 	# Return to FLYING state after stun timer is stopped
-	if stun_timer.is_stopped() and player_state == PLAYER_STATES.STUNNED:
+	elif stun_timer.is_stopped() and player_state == PLAYER_STATES.STUNNED:
 		return PLAYER_STATES.FLYING
 	# Stunned if dive into the floor
-	if is_on_floor() and (player_state == PLAYER_STATES.DIVING or player_state == PLAYER_STATES.DIVING_RELEASE):
+	elif is_on_floor() and (player_state == PLAYER_STATES.DIVING or player_state == PLAYER_STATES.DIVING_RELEASE):
 		return lose_coins_or_die(dive_stun_coin_modifier)
+	elif player_state == PLAYER_STATES.RESPAWNING and respawn_timer.is_stopped():
+		return PLAYER_STATES.FLYING
 	else:
 		return player_state
+
 
 func player_state_action(delta: float) -> void:
 	# Rotate the sprite to start diving. Once fully rotated, switch mode to DIVING
@@ -137,7 +148,8 @@ func player_state_action(delta: float) -> void:
 	# If stunned in interrupt, return rotation to normal.
 	if player_state == PLAYER_STATES.STUNNED:
 		sprite_rotation = move_toward(sprite_rotation, 0, delta * (dive_rotation_speed + dive_rotation_acceleration * delta))
-	
+	if player_state == PLAYER_STATES.RESPAWNING:
+		sprite_rotation = 0
 	# Activate collision shape while diving
 	dive_collision_shape.monitoring = player_state == PLAYER_STATES.DIVING
 	dive_collision_shape.monitorable = player_state == PLAYER_STATES.DIVING
@@ -152,6 +164,8 @@ func calculate_velocity(delta: float) -> Vector2:
 			return calculate_velocity_diving(delta)
 		PLAYER_STATES.STUNNED:
 			return calculate_velocity_stunned(delta)
+		PLAYER_STATES.RESPAWNING:
+			return Vector2(0, 0)
 		_:
 			return velocity
 
@@ -200,7 +214,7 @@ func get_coin_value(_coin: Node2D) -> int:
 	return 1
 
 func hit_on_dive(body: Node2D) -> void:
-	if body is Player and body.player_state == PLAYER_STATES.STUNNED:
+	if body is Player and body.player_state == PLAYER_STATES.STUNNED or body.player_state == PLAYER_STATES.RESPAWNING:
 		return
 	if body != self and GDSync.is_gdsync_owner(self):
 		player_state = PLAYER_STATES.DIVING_RELEASE
@@ -212,12 +226,17 @@ func bird_bashed(_basher_id: int, bashee_id: int, modifiers: Dictionary):
 		player_state = lose_coins_or_die(modifiers.values().size())
 
 func lose_coins_or_die(modifier: int) -> PLAYER_STATES:
-	# TODO die if no coins left
 	var coins_to_drop = calculate_coin_drop_count(modifier)
-	drop_coins(coins_to_drop)
-	GDSync.player_set_data("coins", int(GDSync.player_get_data(GDSync.get_client_id(), "coins", 0)) - coins_to_drop)
-	stun_timer.start(stunned_time_secs)
-	return PLAYER_STATES.STUNNED
+	if coins_to_drop > 0:
+		drop_coins(coins_to_drop)
+		GDSync.player_set_data("coins", int(GDSync.player_get_data(GDSync.get_client_id(), "coins", 0)) - coins_to_drop)
+		stun_timer.start(stunned_time_secs)
+		return PLAYER_STATES.STUNNED
+	else:
+		position = Vector2(randi_range(100, Globals.AREA_WIDTH - 100), Globals.AREA_HEIGHT - 100)
+		GDSync.player_set_data("falls", int(GDSync.player_get_data(GDSync.get_client_id(), "falls", 0)) + 1)
+		respawn_timer.start(respawn_time_secs)
+		return PLAYER_STATES.RESPAWNING
 
 func calculate_coin_drop_count(modifier: int) -> int:
 	var current_coins = int(GDSync.player_get_data(GDSync.get_client_id(), "coins", 0))
