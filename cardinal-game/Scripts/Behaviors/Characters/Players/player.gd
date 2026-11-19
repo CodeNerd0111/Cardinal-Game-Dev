@@ -6,6 +6,7 @@ var collision_shape: CollisionPolygon2D
 var dive_collision_shape: Area2D
 var camera: Camera2D
 var coin_instantiator: NodeInstantiator
+var animation_player: SynchronizedAnimationPlayer
 
 var bird_direction: int = 1
 var sprite_rotation: float = 0
@@ -45,6 +46,7 @@ var respawn_time_secs: int = 5
 
 func _ready() -> void:
 	animated_sprite = $AnimatedSprite2D
+	animation_player = $AnimationPlayer
 	collision_shape = $CollisionShape2D
 	dive_collision_shape = $DiveCollisionShape
 	coin_instantiator = $CoinInstantiator
@@ -147,7 +149,10 @@ func player_state_action(delta: float) -> void:
 			dive_cooldown_timer.start(dive_cooldown_secs)
 	# If stunned in interrupt, return rotation to normal.
 	if player_state == PLAYER_STATES.STUNNED:
+		animation_player.play_synced("Stunned")
 		sprite_rotation = move_toward(sprite_rotation, 0, delta * (dive_rotation_speed + dive_rotation_acceleration * delta))
+	if player_state != PLAYER_STATES.STUNNED and animation_player.is_playing() and animation_player.current_animation == "Stunned":
+		animation_player.stop_synced()
 	if player_state == PLAYER_STATES.RESPAWNING:
 		sprite_rotation = 0
 	# Activate collision shape while diving

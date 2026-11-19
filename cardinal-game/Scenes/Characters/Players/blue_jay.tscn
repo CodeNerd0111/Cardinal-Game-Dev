@@ -6,9 +6,32 @@
 [ext_resource type="Script" uid="uid://fcoih1ax5dcs" path="res://addons/GD-Sync/Scripts/Types/PropertySynchronizer.gd" id="4_m3juw"]
 [ext_resource type="Script" uid="uid://xe2loijthdk6" path="res://addons/GD-Sync/Scripts/Types/NodeInstantiator.gd" id="5_gkorj"]
 [ext_resource type="PackedScene" uid="uid://be3hg1ojr14oi" path="res://Scenes/Characters/Pickups/coin.tscn" id="6_m3juw"]
+[ext_resource type="Script" uid="uid://cofugv2v6ssv5" path="res://addons/GD-Sync/Scripts/Types/SynchronizedAnimationPlayer.gd" id="7_m3juw"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_06v6d"]
 size = Vector2(50, 50)
+
+[sub_resource type="Animation" id="Animation_e0iuj"]
+resource_name = "Stunned"
+length = 0.19999999999999998
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("AnimatedSprite2D:visible")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_yexq5"]
+_data = {
+&"Stunned": SubResource("Animation_e0iuj")
+}
 
 [node name="BlueJay" type="CharacterBody2D" unique_id=1822875282]
 collision_mask = 62
@@ -20,6 +43,7 @@ script = ExtResource("1_06v6d")
 scale = Vector2(0.1227876, 0.12278759)
 sprite_frames = ExtResource("2_1x5xq")
 animation = &"Blue Jay"
+frame_progress = 0.15834388
 flip_h = true
 script = ExtResource("3_gkorj")
 metadata/_custom_type_script = "uid://dqpkvnosbpdvd"
@@ -58,3 +82,8 @@ replicate_on_join = true
 sync_starting_changes = true
 excluded_properties = PackedStringArray()
 metadata/_custom_type_script = "uid://xe2loijthdk6"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1479725522]
+libraries/ = SubResource("AnimationLibrary_yexq5")
+script = ExtResource("7_m3juw")
+metadata/_custom_type_script = "uid://cofugv2v6ssv5"
