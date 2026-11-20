@@ -2,13 +2,13 @@
 
 importer="wav"
 type="AudioStreamWAV"
-uid="uid://bk8b4u0c28tmv"
-path="res://.godot/imported/bird_dive.wav-ddc34a6e1ee69e9f76f9e6c3720b6c95.sample"
+uid="uid://ca52arrvwpi3g"
+path="res://.godot/imported/dive_wind.wav-e66fe8f68468532db2d0ed0c8de27c5b.sample"
 
 [deps]
 
-source_file="res://Assets/Audio/bird_dive.wav"
-dest_files=["res://.godot/imported/bird_dive.wav-ddc34a6e1ee69e9f76f9e6c3720b6c95.sample"]
+source_file="res://Assets/Audio/sfx/dive_wind.wav"
+dest_files=["res://.godot/imported/dive_wind.wav-e66fe8f68468532db2d0ed0c8de27c5b.sample"]
 
 [params]
 
