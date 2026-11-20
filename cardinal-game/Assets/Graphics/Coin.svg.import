@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c5h77y8e68b85"
-path="res://.godot/imported/JamesMid.svg-7ab44ecaf5aa6bb0ec1d2a26745261dc.ctex"
+uid="uid://ct437lc15ife1"
+path="res://.godot/imported/Coin.svg-bee2ca235f27437de168d60308f4266a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Crow/JamesMid.svg"
-dest_files=["res://.godot/imported/JamesMid.svg-7ab44ecaf5aa6bb0ec1d2a26745261dc.ctex"]
+source_file="res://Assets/Graphics/Coin.svg"
+dest_files=["res://.godot/imported/Coin.svg-bee2ca235f27437de168d60308f4266a.ctex"]
 
 [params]
 

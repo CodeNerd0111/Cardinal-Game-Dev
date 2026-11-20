@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c18o3mm8dil8p"
-path="res://.godot/imported/JamesUp.svg-b283c015993484636340f4b832cb098f.ctex"
+uid="uid://bqg3mxmj6m1r4"
+path="res://.godot/imported/JamesDown.svg-5cf4a5781d83a12a20a526dd5ea0c51c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Crow/JamesUp.svg"
-dest_files=["res://.godot/imported/JamesUp.svg-b283c015993484636340f4b832cb098f.ctex"]
+source_file="res://Assets/Graphics/Crow/JamesDown.svg"
+dest_files=["res://.godot/imported/JamesDown.svg-5cf4a5781d83a12a20a526dd5ea0c51c.ctex"]
 
 [params]
 

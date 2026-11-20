@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bvvk6oiosfxhl"]
 
 [ext_resource type="Script" uid="uid://68hngfbe8ori" path="res://Scripts/Controllers/Root/GameModes/timed_match.gd" id="1_jlddn"]
-[ext_resource type="Texture2D" uid="uid://c85uj1rcd63nw" path="res://Assets/forest.jpg" id="2_4d4rs"]
+[ext_resource type="Texture2D" uid="uid://c85uj1rcd63nw" path="res://Assets/Graphics/forest.jpg" id="2_4d4rs"]
 [ext_resource type="Script" uid="uid://41ls64ysqyja" path="res://Scripts/Behaviors/UI/score_hud.gd" id="2_5vswn"]
 [ext_resource type="PackedScene" uid="uid://budpsbydwwxyr" path="res://Scenes/Controllers/player_controller.tscn" id="3_tv7t7"]
 [ext_resource type="Script" uid="uid://qryk866qg7ik" path="res://Scripts/Controllers/coin_spawner.gd" id="5_u1gxc"]

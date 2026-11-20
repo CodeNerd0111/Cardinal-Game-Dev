@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ct437lc15ife1"
-path="res://.godot/imported/Coin.svg-8b2ff41e76cdce86f506a57e09b48814.ctex"
+uid="uid://daomqs0gpeck5"
+path="res://.godot/imported/Sofia1stForm.svg-238f694fd1c8621c43add6aef4764d92.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Coin.svg"
-dest_files=["res://.godot/imported/Coin.svg-8b2ff41e76cdce86f506a57e09b48814.ctex"]
+source_file="res://Assets/Graphics/Spider/Sofia1stForm.svg"
+dest_files=["res://.godot/imported/Sofia1stForm.svg-238f694fd1c8621c43add6aef4764d92.ctex"]
 
 [params]
 

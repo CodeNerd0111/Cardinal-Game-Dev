@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://df5r6dfx6e2oc"
-path="res://.godot/imported/CarUp.svg-5594bb9db44dc9bb7c67209ac3d210fd.ctex"
+uid="uid://bv5hgk15w0ff4"
+path="res://.godot/imported/JessieDown.svg-0f91801f6b36c870a21e97edcec81b58.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/Cardinal/CarUp.svg"
-dest_files=["res://.godot/imported/CarUp.svg-5594bb9db44dc9bb7c67209ac3d210fd.ctex"]
+source_file="res://Assets/Graphics/Blue Jay/JessieDown.svg"
+dest_files=["res://.godot/imported/JessieDown.svg-0f91801f6b36c870a21e97edcec81b58.ctex"]
 
 [params]
 

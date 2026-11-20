@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c85uj1rcd63nw"
-path="res://.godot/imported/forest.jpg-e8227bff3478320ec99bf632637d83bb.ctex"
+uid="uid://btp3mqve8jyn0"
+path="res://.godot/imported/JessieMid.svg-054f1daaba79053266b440136b067f1f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/forest.jpg"
-dest_files=["res://.godot/imported/forest.jpg-e8227bff3478320ec99bf632637d83bb.ctex"]
+source_file="res://Assets/Graphics/Blue Jay/JessieMid.svg"
+dest_files=["res://.godot/imported/JessieMid.svg-054f1daaba79053266b440136b067f1f.ctex"]
 
 [params]
 
@@ -38,3 +38,6 @@ process/hdr_as_srgb=false
 process/hdr_clamp_exposure=false
 process/size_limit=0
 detect_3d/compress_to=1
+svg/scale=1.0
+editor/scale_with_editor_scale=false
+editor/convert_colors_with_editor_theme=false
