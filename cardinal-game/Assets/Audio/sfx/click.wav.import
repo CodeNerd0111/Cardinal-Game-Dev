@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://b8qr4u4ctlqtf"
-path="res://.godot/imported/bird_select.wav-fef9d6fe0b0ce60fd56d7c73f2883d72.sample"
+path="res://.godot/imported/click.wav-0edcf18a1bd14d3222f42fcef6c632c8.sample"
 
 [deps]
 
-source_file="res://Assets/Audio/sfx/bird_select.wav"
-dest_files=["res://.godot/imported/bird_select.wav-fef9d6fe0b0ce60fd56d7c73f2883d72.sample"]
+source_file="res://Assets/Audio/sfx/click.wav"
+dest_files=["res://.godot/imported/click.wav-0edcf18a1bd14d3222f42fcef6c632c8.sample"]
 
 [params]
 

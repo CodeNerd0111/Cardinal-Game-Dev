@@ -1,6 +1,9 @@
 [gd_scene format=3 uid="uid://duverxmhgm3dp"]
 
 [ext_resource type="Script" uid="uid://bsydjptq0wdnj" path="res://Scripts/Controllers/Root/lobby_picker.gd" id="1_dsia0"]
+[ext_resource type="Texture2D" uid="uid://xb2oui2h6ids" path="res://Assets/Graphics/Environment/Cartoon_Forest_BG_01.png" id="2_34cnq"]
+[ext_resource type="PackedScene" uid="uid://cov7etvav1e8b" path="res://Scenes/UI/ui_button.tscn" id="2_884oo"]
+[ext_resource type="StyleBox" uid="uid://b15pq2w8kj4yd" path="res://Assets/Graphics/text_interface_texture.tres" id="3_884oo"]
 
 [node name="PreLobbyScreen" type="Control" unique_id=667730852]
 layout_mode = 3
@@ -11,81 +14,64 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_dsia0")
 
-[node name="UIContainer" type="Control" parent="." unique_id=567324314]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -232.5
-offset_top = -7.0
-offset_right = 232.5
-offset_bottom = 152.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="Backdrop" type="Sprite2D" parent="." unique_id=1640270840]
+modulate = Color(0.5580363, 0.45277643, 0.316318, 1)
+position = Vector2(576, 324.00003)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("2_34cnq")
 
-[node name="CreateLobbyButton" type="Button" parent="UIContainer" unique_id=505270242]
+[node name="CreateLobbyButton" parent="." unique_id=605118393 instance=ExtResource("2_884oo")]
+custom_maximum_size = Vector2(-1, 40)
 layout_mode = 1
-anchors_preset = 6
-anchor_left = 1.0
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_left = -111.0
-offset_top = -15.5
-offset_bottom = 15.5
-grow_horizontal = 0
-grow_vertical = 2
-offset_transform_enabled = true
+offset_left = -60.0
+offset_right = 60.0
 text = "Create Lobby"
 
-[node name="JoinLobbyUI" type="Control" parent="UIContainer" unique_id=1430949290]
-custom_minimum_size = Vector2(0, 31)
-custom_maximum_size = Vector2(-1, 50)
+[node name="JoinLobbyButton" parent="." unique_id=1139794060 instance=ExtResource("2_884oo")]
+custom_maximum_size = Vector2(-1, 40)
 layout_mode = 1
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 0
-
-[node name="LobbyCodeEdit" type="TextEdit" parent="UIContainer/JoinLobbyUI" unique_id=1913776326]
-layout_mode = 1
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_top = -15.5
-offset_right = 240.5
-offset_bottom = 15.5
-grow_vertical = 2
-placeholder_text = "Enter Room Code Here..."
-emoji_menu_enabled = false
-
-[node name="NoLobbyLabel" type="Label" parent="UIContainer/JoinLobbyUI/LobbyCodeEdit" unique_id=140630361]
-visible = false
-custom_maximum_size = Vector2(250, 37)
-layout_mode = 0
-offset_left = 1.0
-offset_top = 37.0
-offset_right = 251.0
-offset_bottom = 74.0
-theme_override_colors/font_color = Color(1, 0, 0, 1)
-theme_override_font_sizes/font_size = 12
-text = "An error occurred. Check that the code you entered is valid."
-autowrap_mode = 3
-
-[node name="JoinLobbyButton" type="Button" parent="UIContainer/JoinLobbyUI" unique_id=1439638203]
-layout_mode = 1
-anchors_preset = 6
-anchor_left = 1.0
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_left = -111.0
-offset_top = -15.5
-offset_bottom = 15.5
-grow_horizontal = 0
-grow_vertical = 2
+offset_left = -60.0
+offset_top = 30.0
+offset_right = 60.0
+offset_bottom = 70.0
 text = "Join Lobby"
+
+[node name="SettingsButton" parent="." unique_id=748917285 instance=ExtResource("2_884oo")]
+custom_maximum_size = Vector2(-1, 40)
+layout_mode = 1
+offset_left = -60.0
+offset_top = 80.0
+offset_right = 60.0
+offset_bottom = 120.0
+text = "Settings"
+
+[node name="CreditsButton" parent="." unique_id=409654111 instance=ExtResource("2_884oo")]
+custom_maximum_size = Vector2(-1, 40)
+layout_mode = 1
+offset_left = -59.0
+offset_top = 130.0
+offset_right = 61.0
+offset_bottom = 170.0
+text = "Credits"
+
+[node name="LobbyJoinEdit" type="LineEdit" parent="." unique_id=2059992542]
+custom_maximum_size = Vector2(-1, 40)
+layout_mode = 0
+offset_left = 656.0
+offset_top = 354.0
+offset_right = 766.0
+offset_bottom = 394.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 12
+theme_override_styles/normal = ExtResource("3_884oo")
+theme_override_styles/read_only = ExtResource("3_884oo")
+theme_override_styles/focus = ExtResource("3_884oo")
+
+[node name="ErrorMessage" type="Label" parent="." unique_id=1290152495]
+visible = false
+layout_mode = 0
+offset_left = 658.0
+offset_top = 395.0
+offset_right = 753.0
+offset_bottom = 418.0
+text = "No work :P"

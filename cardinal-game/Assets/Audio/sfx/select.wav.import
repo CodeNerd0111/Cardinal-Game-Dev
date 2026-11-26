@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://cjiats1dbdppx"
-path="res://.godot/imported/button_click.wav-9ebdcb4d74ef08e70198bfd26da84939.sample"
+path="res://.godot/imported/select.wav-286c572ca7c131dac807721b98ef1876.sample"
 
 [deps]
 
-source_file="res://Assets/Audio/sfx/button_click.wav"
-dest_files=["res://.godot/imported/button_click.wav-9ebdcb4d74ef08e70198bfd26da84939.sample"]
+source_file="res://Assets/Audio/sfx/select.wav"
+dest_files=["res://.godot/imported/select.wav-286c572ca7c131dac807721b98ef1876.sample"]
 
 [params]
 

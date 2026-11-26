@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bsramsmwklvs0"]
 
 [ext_resource type="Script" uid="uid://dwsql6gjjgbse" path="res://Scripts/Controllers/Root/lobby.gd" id="1_th0hy"]
+[ext_resource type="Texture2D" uid="uid://xb2oui2h6ids" path="res://Assets/Graphics/Environment/Cartoon_Forest_BG_01.png" id="2_qubbr"]
 [ext_resource type="PackedScene" uid="uid://cu2coyycllfbk" path="res://Scenes/UI/bird_button.tscn" id="2_s1f3j"]
 
 [node name="LobbyScreen" type="Control" unique_id=1932891560]
@@ -11,6 +12,12 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_th0hy")
+
+[node name="Backdrop" type="Sprite2D" parent="." unique_id=1272296961]
+modulate = Color(0.5580363, 0.45277643, 0.316318, 1)
+position = Vector2(576, 324.00003)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("2_qubbr")
 
 [node name="PlayerOptions" type="HFlowContainer" parent="." unique_id=213179065]
 layout_mode = 1

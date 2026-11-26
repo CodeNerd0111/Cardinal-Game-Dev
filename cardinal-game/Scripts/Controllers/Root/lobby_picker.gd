@@ -1,9 +1,9 @@
 extends Control
 
-@onready var lobby_code_input: TextEdit = $UIContainer/JoinLobbyUI/LobbyCodeEdit
-@onready var join_lobby_button: Button = $UIContainer/JoinLobbyUI/JoinLobbyButton
-@onready var create_lobby_button: Button = $UIContainer/CreateLobbyButton
-@onready var no_lobby_alert: Label = $UIContainer/JoinLobbyUI/LobbyCodeEdit/NoLobbyLabel
+@onready var lobby_code_input: LineEdit = $LobbyJoinEdit
+@onready var join_lobby_button: Button = $JoinLobbyButton
+@onready var create_lobby_button: Button = $CreateLobbyButton
+@onready var no_lobby_alert: Label = $ErrorMessage
 
 func _ready() -> void:
 	join_lobby_button.pressed.connect(ui_join_lobby)

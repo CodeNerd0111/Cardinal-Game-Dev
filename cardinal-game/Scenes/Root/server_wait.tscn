@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://cqi73fef4cpw0"]
 
 [ext_resource type="Script" uid="uid://dle1g6ow463va" path="res://Scripts/Controllers/Root/server_wait.gd" id="1_oobaa"]
+[ext_resource type="Texture2D" uid="uid://xb2oui2h6ids" path="res://Assets/Graphics/Environment/Cartoon_Forest_BG_01.png" id="2_s62qc"]
 
 [node name="LoadingScreen" type="Control" unique_id=315576206]
 layout_mode = 3
@@ -10,6 +11,12 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_oobaa")
+
+[node name="Backdrop" type="Sprite2D" parent="." unique_id=1742645596]
+modulate = Color(0.5580363, 0.45277643, 0.316318, 1)
+position = Vector2(576, 324.00003)
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("2_s62qc")
 
 [node name="Label" type="Label" parent="." unique_id=2046673563]
 layout_mode = 1
