@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bsydjptq0wdnj" path="res://Scripts/Controllers/Root/lobby_picker.gd" id="1_dsia0"]
 
-[node name="PreLobbyScreen" type="Control" unique_id=667730852]
+[node name="LobbyPicker" type="Control" unique_id=667730852]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -57,7 +57,7 @@ anchors_preset = 4
 anchor_top = 0.5
 anchor_bottom = 0.5
 offset_top = -15.5
-offset_right = 240.5
+offset_right = 240.0
 offset_bottom = 15.5
 grow_vertical = 2
 placeholder_text = "Enter Room Code Here..."
@@ -89,3 +89,14 @@ offset_bottom = 15.5
 grow_horizontal = 0
 grow_vertical = 2
 text = "Join Lobby"
+
+[node name="UsernameEdit" type="TextEdit" parent="UIContainer" unique_id=331096555]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -120.0
+offset_right = 120.0
+offset_bottom = 31.0
+grow_horizontal = 2
+placeholder_text = "Enter your username here..."

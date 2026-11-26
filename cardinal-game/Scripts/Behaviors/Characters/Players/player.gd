@@ -7,6 +7,7 @@ var dive_collision_shape: Area2D
 var camera: Camera2D
 var coin_instantiator: NodeInstantiator
 var animation_player: SynchronizedAnimationPlayer
+var nametag: Label
 
 var bird_direction: int = 1
 var sprite_rotation: float = 0
@@ -50,6 +51,7 @@ func _ready() -> void:
 	collision_shape = $CollisionShape2D
 	dive_collision_shape = $DiveCollisionShape
 	coin_instantiator = $CoinInstantiator
+	nametag = $NameTag
 	
 	camera = Camera2D.new()
 	add_child(camera)
@@ -80,9 +82,11 @@ func _ready() -> void:
 	Events.bird_bashed.connect(bird_bashed)
 	GDSync.expose_signal(Events.bird_bashed)
 
-func owner_changed(_owner_id: int) -> void:
+func owner_changed(owner_id: int) -> void:
 	var is_owner: bool = GDSync.is_gdsync_owner(self)
 	camera.enabled = is_owner
+	nametag.visible = !is_owner
+	nametag.text = GDSync.player_get_username(owner_id)
 	GDSync.player_set_data("coins", 0)
 	GDSync.player_set_data("falls", 0)
 

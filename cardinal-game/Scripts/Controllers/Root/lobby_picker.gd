@@ -1,5 +1,6 @@
 extends Control
 
+@onready var username_input: TextEdit = $UIContainer/UsernameEdit
 @onready var lobby_code_input: TextEdit = $UIContainer/JoinLobbyUI/LobbyCodeEdit
 @onready var join_lobby_button: Button = $UIContainer/JoinLobbyUI/JoinLobbyButton
 @onready var create_lobby_button: Button = $UIContainer/CreateLobbyButton
@@ -44,6 +45,7 @@ func lobby_creation_failed(lobby_name: String, _error: int) -> void:
 	print("Failed to create lobby ", lobby_name)
 
 func lobby_joined(_lobby_name: String) -> void:
+	GDSync.player_set_username(username_input.text)
 	get_tree().change_scene_to_file("res://Scenes/Root/lobby.tscn")
 
 func lobby_join_failed(lobby_name: String = "", _error: int = 0) -> void:
