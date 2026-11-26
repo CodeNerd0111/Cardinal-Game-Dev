@@ -13,7 +13,7 @@ size = Vector2(50, 50)
 
 [sub_resource type="Animation" id="Animation_e0iuj"]
 resource_name = "Stunned"
-length = 0.19999999999999998
+length = 0.2
 loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -34,6 +34,7 @@ _data = {
 }
 
 [node name="Crow" type="CharacterBody2D" unique_id=670157412]
+scale = Vector2(1.25, 1.25)
 collision_mask = 62
 platform_floor_layers = 4294967056
 platform_wall_layers = 16

@@ -62,9 +62,11 @@ script = ExtResource("1_keyye")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=89025459]
 position = Vector2(0, -1)
+scale = Vector2(1.25, 1.25)
 shape = SubResource("CircleShape2D_u15mm")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1430709293]
+scale = Vector2(1.25, 1.25)
 collision_layer = 8
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1716837718]

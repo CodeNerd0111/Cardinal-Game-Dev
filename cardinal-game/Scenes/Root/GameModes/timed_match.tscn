@@ -1,10 +1,14 @@
 [gd_scene format=3 uid="uid://bvvk6oiosfxhl"]
 
 [ext_resource type="Script" uid="uid://68hngfbe8ori" path="res://Scripts/Controllers/Root/GameModes/timed_match.gd" id="1_jlddn"]
-[ext_resource type="Texture2D" uid="uid://c85uj1rcd63nw" path="res://Assets/Graphics/forest.jpg" id="2_4d4rs"]
+[ext_resource type="Texture2D" uid="uid://vxhsj27xwfrl" path="res://Assets/Graphics/Environment/Background Layers/Middle_Decor.png" id="2_2kuvr"]
 [ext_resource type="Script" uid="uid://41ls64ysqyja" path="res://Scripts/Behaviors/UI/score_hud.gd" id="2_5vswn"]
+[ext_resource type="Texture2D" uid="uid://2c1vkd7jhdof" path="res://Assets/Graphics/Environment/Background Layers/Sky.png" id="2_7y6i6"]
+[ext_resource type="Texture2D" uid="uid://b2vo4bg7naub" path="res://Assets/Graphics/Environment/Background Layers/Foreground.png" id="3_0m2a5"]
+[ext_resource type="Texture2D" uid="uid://bleydo4rx7k4d" path="res://Assets/Graphics/Environment/Background Layers/BG_Decor.png" id="3_gwber"]
 [ext_resource type="PackedScene" uid="uid://budpsbydwwxyr" path="res://Scenes/Controllers/player_controller.tscn" id="3_tv7t7"]
 [ext_resource type="Script" uid="uid://qryk866qg7ik" path="res://Scripts/Controllers/coin_spawner.gd" id="5_u1gxc"]
+[ext_resource type="Texture2D" uid="uid://bbmx1f2hivaq1" path="res://Assets/Graphics/Environment/Background Layers/Ground.png" id="6_bu0yh"]
 [ext_resource type="Script" uid="uid://xe2loijthdk6" path="res://addons/GD-Sync/Scripts/Types/NodeInstantiator.gd" id="6_dhlav"]
 [ext_resource type="PackedScene" uid="uid://be3hg1ojr14oi" path="res://Scenes/Characters/Pickups/coin.tscn" id="7_7mfjn"]
 
@@ -23,10 +27,40 @@ normal = Vector2(-1, 0)
 script = ExtResource("1_jlddn")
 metadata/_edit_horizontal_guides_ = [-312.0]
 
-[node name="TextureRect" type="Sprite2D" parent="." unique_id=1368364766]
-position = Vector2(1728, 972.0001)
+[node name="Environment" type="Node2D" parent="." unique_id=127330194]
+
+[node name="Sky" type="Sprite2D" parent="Environment" unique_id=538361247]
+position = Vector2(1728, 972.00006)
+scale = Vector2(1.8, 1.8000002)
+texture = ExtResource("2_7y6i6")
+
+[node name="Background" type="Parallax2D" parent="Environment" unique_id=1242333325]
 scale = Vector2(1.8000002, 1.8)
-texture = ExtResource("2_4d4rs")
+scroll_scale = Vector2(0.25, 0.25)
+
+[node name="Sprite2D" type="Sprite2D" parent="Environment/Background" unique_id=1641667501]
+position = Vector2(959.99994, 540)
+texture = ExtResource("3_gwber")
+
+[node name="Middleground" type="Parallax2D" parent="Environment" unique_id=1718140868]
+scale = Vector2(1.8000002, 1.8)
+scroll_scale = Vector2(0.5, 0.5)
+
+[node name="Sprite2D" type="Sprite2D" parent="Environment/Middleground" unique_id=1956002504]
+position = Vector2(959.99994, 540)
+texture = ExtResource("2_2kuvr")
+
+[node name="Foreground" type="Parallax2D" parent="Environment" unique_id=807626635]
+scale = Vector2(1.8000002, 1.8)
+
+[node name="Sprite2D" type="Sprite2D" parent="Environment/Foreground" unique_id=1207506297]
+position = Vector2(959.99994, 540)
+texture = ExtResource("3_0m2a5")
+
+[node name="Ground" type="Sprite2D" parent="Environment" unique_id=1784963773]
+position = Vector2(1728, 972)
+scale = Vector2(1.8, 1.8)
+texture = ExtResource("6_bu0yh")
 
 [node name="WorldBorders" type="StaticBody2D" parent="." unique_id=554706081]
 collision_layer = 16
