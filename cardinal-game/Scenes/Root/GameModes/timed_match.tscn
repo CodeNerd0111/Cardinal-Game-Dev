@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://bbmx1f2hivaq1" path="res://Assets/Graphics/Environment/Background Layers/Ground.png" id="6_bu0yh"]
 [ext_resource type="Script" uid="uid://xe2loijthdk6" path="res://addons/GD-Sync/Scripts/Types/NodeInstantiator.gd" id="6_dhlav"]
 [ext_resource type="PackedScene" uid="uid://be3hg1ojr14oi" path="res://Scenes/Characters/Pickups/coin.tscn" id="7_7mfjn"]
+[ext_resource type="AudioStream" uid="uid://kq5f4rrh52j2" path="res://Assets/Audio/main_game_daytime.wav" id="12_gwber"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_s023m"]
 
@@ -142,3 +143,7 @@ replicate_on_join = true
 sync_starting_changes = true
 excluded_properties = PackedStringArray()
 metadata/_custom_type_script = "uid://xe2loijthdk6"
+
+[node name="MusicPlayer" type="AudioStreamPlayer" parent="." unique_id=2086049908]
+stream = ExtResource("12_gwber")
+autoplay = true
