@@ -7,6 +7,11 @@
 [ext_resource type="Script" uid="uid://xe2loijthdk6" path="res://addons/GD-Sync/Scripts/Types/NodeInstantiator.gd" id="5_orx8u"]
 [ext_resource type="PackedScene" uid="uid://be3hg1ojr14oi" path="res://Scenes/Characters/Pickups/coin.tscn" id="6_iawkn"]
 [ext_resource type="Script" uid="uid://cofugv2v6ssv5" path="res://addons/GD-Sync/Scripts/Types/SynchronizedAnimationPlayer.gd" id="7_iawkn"]
+[ext_resource type="AudioStream" uid="uid://bae3g1h62p0ia" path="res://Assets/Audio/sfx/bash_bird.wav" id="8_s4wbf"]
+[ext_resource type="Script" uid="uid://bktq6dqr2x8j5" path="res://addons/GD-Sync/Scripts/Types/SynchronizedAudioStreamPlayer2D.gd" id="9_04req"]
+[ext_resource type="AudioStream" uid="uid://ddvqtdlmffck7" path="res://Assets/Audio/sfx/collect_coin.wav" id="10_uk4o8"]
+[ext_resource type="AudioStream" uid="uid://bk8b4u0c28tmv" path="res://Assets/Audio/sfx/bird_dive.wav" id="11_fmfrq"]
+[ext_resource type="AudioStream" uid="uid://ca52arrvwpi3g" path="res://Assets/Audio/sfx/dive_wind.wav" id="12_t5ne7"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8ux22"]
 size = Vector2(50, 50)
@@ -52,17 +57,6 @@ metadata/_custom_type_script = "uid://dqpkvnosbpdvd"
 position = Vector2(0, 2)
 polygon = PackedVector2Array(49, 20, -13, 20, -60, -1, -52, -20)
 
-[node name="PropertySynchronizer" type="Node" parent="." unique_id=1103611584]
-script = ExtResource("4_iawkn")
-broadcast = 2
-node_path = NodePath("..")
-properties = PackedStringArray("global_position")
-interpolated = true
-interpolation_speed = 30.0
-extrapolated = false
-max_extrapolation_time = 0.2
-metadata/_custom_type_script = "uid://fcoih1ax5dcs"
-
 [node name="DiveCollisionShape" type="Area2D" parent="." unique_id=663561007]
 collision_layer = 32
 collision_mask = 3
@@ -73,6 +67,20 @@ monitorable = false
 [node name="CollisionShape2D" type="CollisionShape2D" parent="DiveCollisionShape" unique_id=399103952]
 position = Vector2(0, 50)
 shape = SubResource("RectangleShape2D_8ux22")
+
+[node name="NameTag" type="Label" parent="." unique_id=393317207]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -43.0
+offset_right = 20.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+horizontal_alignment = 1
 
 [node name="CoinInstantiator" type="Node" parent="." unique_id=1159200308]
 script = ExtResource("5_orx8u")
@@ -88,16 +96,31 @@ libraries/ = SubResource("AnimationLibrary_yexq5")
 script = ExtResource("7_iawkn")
 metadata/_custom_type_script = "uid://cofugv2v6ssv5"
 
-[node name="NameTag" type="Label" parent="." unique_id=393317207]
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -20.0
-offset_top = -43.0
-offset_right = 20.0
-offset_bottom = -20.0
-grow_horizontal = 2
-grow_vertical = 2
-horizontal_alignment = 1
+[node name="PropertySynchronizer" type="Node" parent="." unique_id=1103611584]
+script = ExtResource("4_iawkn")
+broadcast = 2
+node_path = NodePath("..")
+properties = PackedStringArray("global_position")
+interpolated = true
+interpolation_speed = 30.0
+extrapolated = false
+max_extrapolation_time = 0.2
+metadata/_custom_type_script = "uid://fcoih1ax5dcs"
+
+[node name="SFX" type="Node2D" parent="." unique_id=1451807789]
+
+[node name="BirdBashSound" type="AudioStreamPlayer2D" parent="SFX" unique_id=1965290476]
+scale = Vector2(0.99999994, 0.99999994)
+stream = ExtResource("8_s4wbf")
+script = ExtResource("9_04req")
+metadata/_custom_type_script = "uid://bktq6dqr2x8j5"
+
+[node name="CoinCollectSound" type="AudioStreamPlayer" parent="SFX" unique_id=2137307565]
+stream = ExtResource("10_uk4o8")
+
+[node name="DiveStartSound" type="AudioStreamPlayer" parent="SFX" unique_id=689147122]
+stream = ExtResource("11_fmfrq")
+
+[node name="DivingSound" type="AudioStreamPlayer" parent="SFX" unique_id=530142317]
+stream = ExtResource("12_t5ne7")
+volume_db = 15.0

@@ -8,6 +8,12 @@ var camera: Camera2D
 var coin_instantiator: NodeInstantiator
 var animation_player: SynchronizedAnimationPlayer
 var nametag: Label
+var audio_listener: AudioListener2D
+
+var sfx_bird_bash: SynchronizedAudioStreamPlayer2D
+var sfx_coin_collect: AudioStreamPlayer
+var sfx_dive_start: AudioStreamPlayer
+var sfx_diving: AudioStreamPlayer
 
 var bird_direction: int = 1
 var sprite_rotation: float = 0
@@ -52,6 +58,10 @@ func _ready() -> void:
 	dive_collision_shape = $DiveCollisionShape
 	coin_instantiator = $CoinInstantiator
 	nametag = $NameTag
+	sfx_bird_bash = $SFX/BirdBashSound
+	sfx_coin_collect = $SFX/CoinCollectSound
+	sfx_dive_start = $SFX/DiveStartSound
+	sfx_diving = $SFX/DivingSound
 	
 	camera = Camera2D.new()
 	add_child(camera)
@@ -72,6 +82,8 @@ func _ready() -> void:
 	respawn_timer.timeout.connect(respawn_timer.stop)
 	add_child(respawn_timer)
 	
+	audio_listener = AudioListener2D.new()
+	
 	dive_collision_shape.body_entered.connect(hit_on_dive)
 	
 	GDSync.expose_var(self, "sprite_rotation")
@@ -86,6 +98,8 @@ func owner_changed(owner_id: int) -> void:
 	var is_owner: bool = GDSync.is_gdsync_owner(self)
 	camera.enabled = is_owner
 	nametag.visible = !is_owner
+	if is_owner: audio_listener.make_current()
+	else: audio_listener.clear_current()
 	nametag.text = GDSync.player_get_username(owner_id)
 	GDSync.player_set_data("coins", 0)
 	GDSync.player_set_data("falls", 0)
@@ -138,15 +152,17 @@ func get_state() -> PLAYER_STATES:
 	else:
 		return player_state
 
-
 func player_state_action(delta: float) -> void:
 	# Rotate the sprite to start diving. Once fully rotated, switch mode to DIVING
 	if player_state == PLAYER_STATES.DIVING_START:
 		sprite_rotation = move_toward(sprite_rotation, 90, delta * (dive_rotation_speed + dive_rotation_acceleration * delta))
 		if sprite_rotation == 90:
 			player_state = PLAYER_STATES.DIVING
+			sfx_diving.play()
+		if !sfx_dive_start.playing: sfx_dive_start.play()
 	# Rotate the sprite back to stop diving. Once fully rotated, switch mode to FLYING and start the dive cooldown timer
 	if player_state == PLAYER_STATES.DIVING_RELEASE:
+		sfx_diving.stop()
 		sprite_rotation = move_toward(sprite_rotation, 0, delta * (dive_rotation_speed + dive_rotation_acceleration * delta))
 		if sprite_rotation == 0:
 			player_state = PLAYER_STATES.FLYING
@@ -154,6 +170,7 @@ func player_state_action(delta: float) -> void:
 	# If stunned in interrupt, return rotation to normal.
 	if player_state == PLAYER_STATES.STUNNED:
 		animation_player.play_synced("Stunned")
+		sfx_diving.stop()
 		sprite_rotation = move_toward(sprite_rotation, 0, delta * (dive_rotation_speed + dive_rotation_acceleration * delta))
 	if player_state != PLAYER_STATES.STUNNED and animation_player.is_playing() and animation_player.current_animation == "Stunned":
 		animation_player.stop_synced()
@@ -216,6 +233,7 @@ func get_bird_direction() -> int:
 
 func coin_collected(_coin: Node2D) -> void:
 	if GDSync.is_gdsync_owner(self):
+		sfx_coin_collect.play()
 		GDSync.player_set_data("coins", int(GDSync.player_get_data(GDSync.get_client_id(), "coins", 0)) + get_coin_value(_coin))
 
 func get_coin_value(_coin: Node2D) -> int:
@@ -235,6 +253,7 @@ func bird_bashed(_basher_id: int, bashee_id: int, modifiers: Dictionary):
 		player_state = lose_coins_or_die(modifiers.values().size())
 
 func lose_coins_or_die(modifier: int) -> PLAYER_STATES:
+	sfx_bird_bash.play_synced()
 	var coins_to_drop = calculate_coin_drop_count(modifier)
 	if coins_to_drop > 0:
 		drop_coins(coins_to_drop)
