@@ -88,3 +88,9 @@ metadata/_custom_type_script = "uid://xe2loijthdk6"
 libraries/ = SubResource("AnimationLibrary_yexq5")
 script = ExtResource("7_m3juw")
 metadata/_custom_type_script = "uid://cofugv2v6ssv5"
+
+[node name="NameTag" type="Label" parent="." unique_id=1486058340]
+offset_left = -20.0
+offset_top = -36.0
+offset_right = 20.0
+offset_bottom = -13.0

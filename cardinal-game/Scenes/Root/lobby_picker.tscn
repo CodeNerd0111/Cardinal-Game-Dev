@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://cov7etvav1e8b" path="res://Scenes/UI/ui_button.tscn" id="2_884oo"]
 [ext_resource type="Theme" uid="uid://dfssid4vhnvh4" path="res://Assets/Graphics/ui_theme.tres" id="3_34cnq"]
 
-[node name="PreLobbyScreen" type="Control" unique_id=667730852]
+[node name="LobbyPicker" type="Control" unique_id=667730852]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

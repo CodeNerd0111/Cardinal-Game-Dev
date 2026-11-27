@@ -91,6 +91,28 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("2_5vswn")
 
+[node name="Scoreboard" type="Panel" parent="UILayer/GameScreen" unique_id=1321824434]
+layout_mode = 1
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 208.0
+offset_bottom = 258.0
+
+[node name="Usernames" type="VFlowContainer" parent="UILayer/GameScreen/Scoreboard" unique_id=457295506]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 3.0
+offset_right = 148.0
+offset_bottom = 247.0
+
+[node name="Scores" type="VFlowContainer" parent="UILayer/GameScreen/Scoreboard" unique_id=705973552]
+layout_mode = 0
+offset_left = 155.0
+offset_top = 3.0
+offset_right = 197.0
+offset_bottom = 247.0
+reverse_fill = true
+
 [node name="CoinLabel" type="Label" parent="UILayer/GameScreen" unique_id=513422612]
 layout_mode = 1
 anchors_preset = 1
