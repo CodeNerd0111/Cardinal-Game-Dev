@@ -26,6 +26,10 @@ GDSync="*uid://cgo4kiocg4a4a"
 Events="*uid://cagyv1ulwyr2d"
 Globals="*uid://cwf6wddixyecn"
 
+[display]
+
+window/stretch/mode="canvas_items"
+
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/GD-Sync/plugin.cfg")

@@ -2,6 +2,30 @@
 
 [ext_resource type="Script" uid="uid://dle1g6ow463va" path="res://Scripts/Controllers/Root/server_wait.gd" id="1_oobaa"]
 [ext_resource type="Texture2D" uid="uid://xb2oui2h6ids" path="res://Assets/Graphics/Environment/Cartoon_Forest_BG_01.png" id="2_s62qc"]
+[ext_resource type="Texture2D" uid="uid://dgla4t8i6ofd2" path="res://Assets/Graphics/Egg/uncracked.svg" id="3_1c18f"]
+[ext_resource type="Texture2D" uid="uid://c7k4qhnn4d5cn" path="res://Assets/Graphics/Egg/slightcrack.svg" id="4_58von"]
+[ext_resource type="Texture2D" uid="uid://bvwg7mmkjfoxa" path="res://Assets/Graphics/Egg/severecrack.svg" id="5_ui4m8"]
+[ext_resource type="Texture2D" uid="uid://e4prtwm0mqi3" path="res://Assets/Graphics/Egg/cracked.svg" id="6_i3j5p"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_cyu1i"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_1c18f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_58von")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_ui4m8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_i3j5p")
+}],
+"loop": 1,
+"name": &"Cracking",
+"speed": 5.0
+}]
 
 [node name="LoadingScreen" type="Control" unique_id=315576206]
 layout_mode = 3
@@ -12,23 +36,53 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_oobaa")
 
-[node name="Backdrop" type="Sprite2D" parent="." unique_id=1742645596]
+[node name="Backdrop" type="TextureRect" parent="." unique_id=370157336]
 modulate = Color(0.5580363, 0.45277643, 0.316318, 1)
-position = Vector2(576, 324.00003)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 768.0
+offset_bottom = 432.0
+grow_horizontal = 2
+grow_vertical = 2
 scale = Vector2(0.6, 0.6)
 texture = ExtResource("2_s62qc")
 
-[node name="Label" type="Label" parent="." unique_id=2046673563]
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1721558953]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -37.5
-offset_top = -11.5
-offset_right = 37.5
-offset_bottom = 11.5
+offset_left = -250.0
+offset_top = -74.0
+offset_right = 250.0
+offset_bottom = -4.0
 grow_horizontal = 2
 grow_vertical = 2
-text = "Connecting to Server..."
+
+[node name="Label" type="Label" parent="TextureRect" unique_id=2046673563]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -242.0
+offset_top = -33.5
+offset_right = 242.0
+offset_bottom = 33.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 48
+text = "Connecting to Server"
+
+[node name="Egg" type="AnimatedSprite2D" parent="." unique_id=546183585]
+position = Vector2(571, 410.00003)
+scale = Vector2(0.1929977, 0.19299772)
+sprite_frames = SubResource("SpriteFrames_cyu1i")
+animation = &"Cracking"
+speed_scale = 0.5
+offset = Vector2(180, 0)

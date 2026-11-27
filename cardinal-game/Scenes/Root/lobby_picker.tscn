@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://bsydjptq0wdnj" path="res://Scripts/Controllers/Root/lobby_picker.gd" id="1_dsia0"]
 [ext_resource type="Texture2D" uid="uid://xb2oui2h6ids" path="res://Assets/Graphics/Environment/Cartoon_Forest_BG_01.png" id="2_34cnq"]
 [ext_resource type="PackedScene" uid="uid://cov7etvav1e8b" path="res://Scenes/UI/ui_button.tscn" id="2_884oo"]
-[ext_resource type="StyleBox" uid="uid://b15pq2w8kj4yd" path="res://Assets/Graphics/text_interface_texture.tres" id="3_884oo"]
+[ext_resource type="Theme" uid="uid://dfssid4vhnvh4" path="res://Assets/Graphics/ui_theme.tres" id="3_34cnq"]
 
 [node name="PreLobbyScreen" type="Control" unique_id=667730852]
 layout_mode = 3
@@ -14,64 +14,107 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_dsia0")
 
-[node name="Backdrop" type="Sprite2D" parent="." unique_id=1640270840]
+[node name="Backdrop" type="TextureRect" parent="." unique_id=541916065]
 modulate = Color(0.5580363, 0.45277643, 0.316318, 1)
-position = Vector2(576, 324.00003)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 768.0
+offset_bottom = 432.0
+grow_horizontal = 2
+grow_vertical = 2
 scale = Vector2(0.6, 0.6)
 texture = ExtResource("2_34cnq")
 
-[node name="CreateLobbyButton" parent="." unique_id=605118393 instance=ExtResource("2_884oo")]
-custom_maximum_size = Vector2(-1, 40)
+[node name="ButtonsContainer" type="VBoxContainer" parent="." unique_id=1396741073]
 layout_mode = 1
-offset_left = -60.0
-offset_right = 60.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -71.5
+offset_top = -98.0
+offset_right = 71.5
+offset_bottom = 98.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 12
+
+[node name="UsernameInput" type="LineEdit" parent="ButtonsContainer" unique_id=12806522]
+custom_maximum_size = Vector2(-1, 40)
+layout_mode = 2
+theme = ExtResource("3_34cnq")
+placeholder_text = "Enter username"
+max_length = 20
+
+[node name="CreateLobbyButton" parent="ButtonsContainer" unique_id=605118393 instance=ExtResource("2_884oo")]
+custom_maximum_size = Vector2(-1, 40)
+layout_mode = 2
 text = "Create Lobby"
 
-[node name="JoinLobbyButton" parent="." unique_id=1139794060 instance=ExtResource("2_884oo")]
+[node name="JoinCodeInput" type="LineEdit" parent="ButtonsContainer" unique_id=2059992542]
+visible = false
 custom_maximum_size = Vector2(-1, 40)
-layout_mode = 1
-offset_left = -60.0
-offset_top = 30.0
-offset_right = 60.0
-offset_bottom = 70.0
+layout_mode = 2
+theme = ExtResource("3_34cnq")
+placeholder_text = "Enter Lobby Code here"
+max_length = 8
+
+[node name="JoinLobbyButton" parent="ButtonsContainer" unique_id=1139794060 instance=ExtResource("2_884oo")]
+custom_maximum_size = Vector2(-1, 40)
+layout_mode = 2
 text = "Join Lobby"
 
-[node name="SettingsButton" parent="." unique_id=748917285 instance=ExtResource("2_884oo")]
+[node name="SettingsButton" parent="ButtonsContainer" unique_id=748917285 instance=ExtResource("2_884oo")]
 custom_maximum_size = Vector2(-1, 40)
-layout_mode = 1
-offset_left = -60.0
-offset_top = 80.0
-offset_right = 60.0
-offset_bottom = 120.0
+layout_mode = 2
 text = "Settings"
 
-[node name="CreditsButton" parent="." unique_id=409654111 instance=ExtResource("2_884oo")]
+[node name="CreditsButton" parent="ButtonsContainer" unique_id=409654111 instance=ExtResource("2_884oo")]
 custom_maximum_size = Vector2(-1, 40)
-layout_mode = 1
-offset_left = -59.0
-offset_top = 130.0
-offset_right = 61.0
-offset_bottom = 170.0
+layout_mode = 2
 text = "Credits"
 
-[node name="LobbyJoinEdit" type="LineEdit" parent="." unique_id=2059992542]
-custom_maximum_size = Vector2(-1, 40)
-layout_mode = 0
-offset_left = 656.0
-offset_top = 354.0
-offset_right = 766.0
-offset_bottom = 394.0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 12
-theme_override_styles/normal = ExtResource("3_884oo")
-theme_override_styles/read_only = ExtResource("3_884oo")
-theme_override_styles/focus = ExtResource("3_884oo")
-
-[node name="ErrorMessage" type="Label" parent="." unique_id=1290152495]
+[node name="CancelButton" parent="ButtonsContainer" unique_id=1342408414 instance=ExtResource("2_884oo")]
 visible = false
+custom_maximum_size = Vector2(-1, 40)
+layout_mode = 2
+text = "Cancel"
+
+[node name="LobbyDoesNotExist" type="Label" parent="." unique_id=1290152495]
+visible = false
+custom_maximum_size = Vector2(175, 50)
 layout_mode = 0
 offset_left = 658.0
-offset_top = 395.0
-offset_right = 753.0
-offset_bottom = 418.0
-text = "No work :P"
+offset_top = 249.0
+offset_right = 833.0
+offset_bottom = 298.0
+theme_override_colors/font_color = Color(1, 0.07450981, 0, 1)
+text = "A lobby with that code was not found."
+autowrap_mode = 3
+
+[node name="LobbyCannotBeJoined" type="Label" parent="." unique_id=293864665]
+visible = false
+custom_maximum_size = Vector2(175, 50)
+layout_mode = 0
+offset_left = 658.0
+offset_top = 249.0
+offset_right = 833.0
+offset_bottom = 298.0
+theme_override_colors/font_color = Color(1, 0.07450981, 0, 1)
+text = "The lobby with that code is currently busy."
+autowrap_mode = 3
+
+[node name="MiscError" type="Label" parent="." unique_id=852739177]
+visible = false
+custom_maximum_size = Vector2(175, 50)
+layout_mode = 0
+offset_left = 658.0
+offset_top = 249.0
+offset_right = 833.0
+offset_bottom = 298.0
+theme_override_colors/font_color = Color(1, 0.07450981, 0, 1)
+text = "Something went wrong."
+autowrap_mode = 3
