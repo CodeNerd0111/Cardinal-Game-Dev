@@ -1,9 +1,13 @@
 extends Control
 
+@onready var egg_icon = $Egg
+
 func _ready() -> void:
 	GDSync.start_multiplayer()
 	GDSync.connected.connect(get_tree().change_scene_to_file.bind("res://Scenes/Root/lobby_picker.tscn"))
 	GDSync.connection_failed.connect(connection_failed)
+	
+	egg_icon.play("Cracking")
 
 func connection_failed(error: int) -> void:
 	match(error):

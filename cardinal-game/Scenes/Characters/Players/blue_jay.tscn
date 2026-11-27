@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c5yq1sopsc8jy"]
 
 [ext_resource type="Script" uid="uid://dma2i8aopg8ac" path="res://Scripts/Behaviors/Characters/Players/blue_jay.gd" id="1_06v6d"]
-[ext_resource type="SpriteFrames" uid="uid://wxqxt4ckt80r" path="res://Assets/bird_sprite_frames.tres" id="2_1x5xq"]
+[ext_resource type="SpriteFrames" uid="uid://wxqxt4ckt80r" path="res://Assets/Graphics/bird_sprite_frames.tres" id="2_1x5xq"]
 [ext_resource type="Script" uid="uid://dqpkvnosbpdvd" path="res://addons/GD-Sync/Scripts/Types/SynchronizedAnimatedSprite2D.gd" id="3_gkorj"]
 [ext_resource type="Script" uid="uid://fcoih1ax5dcs" path="res://addons/GD-Sync/Scripts/Types/PropertySynchronizer.gd" id="4_m3juw"]
 [ext_resource type="Script" uid="uid://xe2loijthdk6" path="res://addons/GD-Sync/Scripts/Types/NodeInstantiator.gd" id="5_gkorj"]
@@ -34,6 +34,7 @@ _data = {
 }
 
 [node name="BlueJay" type="CharacterBody2D" unique_id=1822875282]
+scale = Vector2(1.25, 1.25)
 collision_mask = 62
 platform_floor_layers = 4294967056
 platform_wall_layers = 16
