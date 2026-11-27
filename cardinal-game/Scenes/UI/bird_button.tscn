@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cu2coyycllfbk"]
 
 [ext_resource type="Script" uid="uid://dveu800y8l83a" path="res://Scripts/Behaviors/UI/bird_selector_button.gd" id="1_ixcse"]
-[ext_resource type="SpriteFrames" uid="uid://wxqxt4ckt80r" path="res://Assets/bird_sprite_frames.tres" id="2_2ycb7"]
+[ext_resource type="SpriteFrames" uid="uid://wxqxt4ckt80r" path="res://Assets/Graphics/bird_sprite_frames.tres" id="2_2ycb7"]
 
 [node name="BirdButton" type="Button" unique_id=287848833]
 custom_minimum_size = Vector2(64, 64)

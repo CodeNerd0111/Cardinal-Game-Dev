@@ -1,0 +1,10 @@
+[gd_resource type="StyleBoxTexture" format=3 uid="uid://b15pq2w8kj4yd"]
+
+[ext_resource type="Texture2D" uid="uid://bggweh81bih8w" path="res://addons/kenney's all-in-1/Vector/panel_brown_corners_b.svg" id="1_clgig"]
+
+[resource]
+texture = ExtResource("1_clgig")
+texture_margin_left = 20.0
+texture_margin_top = 20.0
+texture_margin_right = 20.0
+texture_margin_bottom = 20.0

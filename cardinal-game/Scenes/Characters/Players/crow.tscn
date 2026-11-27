@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bx6ad8pubigy0"]
 
 [ext_resource type="Script" uid="uid://dlr1dqh71mwuw" path="res://Scripts/Behaviors/Characters/Players/crow.gd" id="1_8ux22"]
-[ext_resource type="SpriteFrames" uid="uid://wxqxt4ckt80r" path="res://Assets/bird_sprite_frames.tres" id="2_becgc"]
+[ext_resource type="SpriteFrames" uid="uid://wxqxt4ckt80r" path="res://Assets/Graphics/bird_sprite_frames.tres" id="2_becgc"]
 [ext_resource type="Script" uid="uid://dqpkvnosbpdvd" path="res://addons/GD-Sync/Scripts/Types/SynchronizedAnimatedSprite2D.gd" id="3_orx8u"]
 [ext_resource type="Script" uid="uid://fcoih1ax5dcs" path="res://addons/GD-Sync/Scripts/Types/PropertySynchronizer.gd" id="4_iawkn"]
 [ext_resource type="Script" uid="uid://xe2loijthdk6" path="res://addons/GD-Sync/Scripts/Types/NodeInstantiator.gd" id="5_orx8u"]
@@ -34,6 +34,7 @@ _data = {
 }
 
 [node name="Crow" type="CharacterBody2D" unique_id=670157412]
+scale = Vector2(1.25, 1.25)
 collision_mask = 62
 platform_floor_layers = 4294967056
 platform_wall_layers = 16

@@ -1,6 +1,9 @@
 [gd_scene format=3 uid="uid://duverxmhgm3dp"]
 
 [ext_resource type="Script" uid="uid://bsydjptq0wdnj" path="res://Scripts/Controllers/Root/lobby_picker.gd" id="1_dsia0"]
+[ext_resource type="Texture2D" uid="uid://xb2oui2h6ids" path="res://Assets/Graphics/Environment/Cartoon_Forest_BG_01.png" id="2_34cnq"]
+[ext_resource type="PackedScene" uid="uid://cov7etvav1e8b" path="res://Scenes/UI/ui_button.tscn" id="2_884oo"]
+[ext_resource type="Theme" uid="uid://dfssid4vhnvh4" path="res://Assets/Graphics/ui_theme.tres" id="3_34cnq"]
 
 [node name="LobbyPicker" type="Control" unique_id=667730852]
 layout_mode = 3
@@ -11,92 +14,107 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_dsia0")
 
-[node name="UIContainer" type="Control" parent="." unique_id=567324314]
+[node name="Backdrop" type="TextureRect" parent="." unique_id=541916065]
+modulate = Color(0.5580363, 0.45277643, 0.316318, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 768.0
+offset_bottom = 432.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("2_34cnq")
+
+[node name="ButtonsContainer" type="VBoxContainer" parent="." unique_id=1396741073]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -232.5
-offset_top = -7.0
-offset_right = 232.5
-offset_bottom = 152.0
+offset_left = -71.5
+offset_top = -98.0
+offset_right = 71.5
+offset_bottom = 98.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_constants/separation = 12
 
-[node name="CreateLobbyButton" type="Button" parent="UIContainer" unique_id=505270242]
-layout_mode = 1
-anchors_preset = 6
-anchor_left = 1.0
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_left = -111.0
-offset_top = -15.5
-offset_bottom = 15.5
-grow_horizontal = 0
-grow_vertical = 2
-offset_transform_enabled = true
+[node name="UsernameInput" type="LineEdit" parent="ButtonsContainer" unique_id=12806522]
+custom_maximum_size = Vector2(-1, 40)
+layout_mode = 2
+theme = ExtResource("3_34cnq")
+placeholder_text = "Enter username"
+max_length = 20
+
+[node name="CreateLobbyButton" parent="ButtonsContainer" unique_id=605118393 instance=ExtResource("2_884oo")]
+custom_maximum_size = Vector2(-1, 40)
+layout_mode = 2
 text = "Create Lobby"
 
-[node name="JoinLobbyUI" type="Control" parent="UIContainer" unique_id=1430949290]
-custom_minimum_size = Vector2(0, 31)
-custom_maximum_size = Vector2(-1, 50)
-layout_mode = 1
-anchors_preset = 12
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 0
-
-[node name="LobbyCodeEdit" type="TextEdit" parent="UIContainer/JoinLobbyUI" unique_id=1913776326]
-layout_mode = 1
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_top = -15.5
-offset_right = 240.0
-offset_bottom = 15.5
-grow_vertical = 2
-placeholder_text = "Enter Room Code Here..."
-emoji_menu_enabled = false
-
-[node name="NoLobbyLabel" type="Label" parent="UIContainer/JoinLobbyUI/LobbyCodeEdit" unique_id=140630361]
+[node name="JoinCodeInput" type="LineEdit" parent="ButtonsContainer" unique_id=2059992542]
 visible = false
-custom_maximum_size = Vector2(250, 37)
-layout_mode = 0
-offset_left = 1.0
-offset_top = 37.0
-offset_right = 251.0
-offset_bottom = 74.0
-theme_override_colors/font_color = Color(1, 0, 0, 1)
-theme_override_font_sizes/font_size = 12
-text = "An error occurred. Check that the code you entered is valid."
-autowrap_mode = 3
+custom_maximum_size = Vector2(-1, 40)
+layout_mode = 2
+theme = ExtResource("3_34cnq")
+placeholder_text = "Enter Lobby Code here"
+max_length = 8
 
-[node name="JoinLobbyButton" type="Button" parent="UIContainer/JoinLobbyUI" unique_id=1439638203]
-layout_mode = 1
-anchors_preset = 6
-anchor_left = 1.0
-anchor_top = 0.5
-anchor_right = 1.0
-anchor_bottom = 0.5
-offset_left = -111.0
-offset_top = -15.5
-offset_bottom = 15.5
-grow_horizontal = 0
-grow_vertical = 2
+[node name="JoinLobbyButton" parent="ButtonsContainer" unique_id=1139794060 instance=ExtResource("2_884oo")]
+custom_maximum_size = Vector2(-1, 40)
+layout_mode = 2
 text = "Join Lobby"
 
-[node name="UsernameEdit" type="TextEdit" parent="UIContainer" unique_id=331096555]
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -120.0
-offset_right = 120.0
-offset_bottom = 31.0
-grow_horizontal = 2
-placeholder_text = "Enter your username here..."
+[node name="SettingsButton" parent="ButtonsContainer" unique_id=748917285 instance=ExtResource("2_884oo")]
+custom_maximum_size = Vector2(-1, 40)
+layout_mode = 2
+text = "Settings"
+
+[node name="CreditsButton" parent="ButtonsContainer" unique_id=409654111 instance=ExtResource("2_884oo")]
+custom_maximum_size = Vector2(-1, 40)
+layout_mode = 2
+text = "Credits"
+
+[node name="CancelButton" parent="ButtonsContainer" unique_id=1342408414 instance=ExtResource("2_884oo")]
+visible = false
+custom_maximum_size = Vector2(-1, 40)
+layout_mode = 2
+text = "Cancel"
+
+[node name="LobbyDoesNotExist" type="Label" parent="." unique_id=1290152495]
+visible = false
+custom_maximum_size = Vector2(175, 50)
+layout_mode = 0
+offset_left = 658.0
+offset_top = 249.0
+offset_right = 833.0
+offset_bottom = 298.0
+theme_override_colors/font_color = Color(1, 0.07450981, 0, 1)
+text = "A lobby with that code was not found."
+autowrap_mode = 3
+
+[node name="LobbyCannotBeJoined" type="Label" parent="." unique_id=293864665]
+visible = false
+custom_maximum_size = Vector2(175, 50)
+layout_mode = 0
+offset_left = 658.0
+offset_top = 249.0
+offset_right = 833.0
+offset_bottom = 298.0
+theme_override_colors/font_color = Color(1, 0.07450981, 0, 1)
+text = "The lobby with that code is currently busy."
+autowrap_mode = 3
+
+[node name="MiscError" type="Label" parent="." unique_id=852739177]
+visible = false
+custom_maximum_size = Vector2(175, 50)
+layout_mode = 0
+offset_left = 658.0
+offset_top = 249.0
+offset_right = 833.0
+offset_bottom = 298.0
+theme_override_colors/font_color = Color(1, 0.07450981, 0, 1)
+text = "Something went wrong."
+autowrap_mode = 3
