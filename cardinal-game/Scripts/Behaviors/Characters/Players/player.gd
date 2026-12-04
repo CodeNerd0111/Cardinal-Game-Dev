@@ -19,6 +19,9 @@ var bird_direction: int = 1
 var sprite_rotation: float = 0
 var bird_type: String
 
+var default_camera_smoothing: float = 16
+var camera_smoothing_while_respawning: float = 4
+
 var flying_acceleration: Vector2 = Vector2(3000, 6000)
 var flying_speed: Vector2 = Vector2(500, 600)
 var flying_speed_multiplier: float = 1
@@ -50,6 +53,7 @@ var dive_stun_coin_modifier = -2
 
 var respawn_timer: Timer
 var respawn_time_secs: int = 5
+var init_spawn_time_secs: int = 2
 
 func _ready() -> void:
 	animated_sprite = $AnimatedSprite2D
@@ -69,6 +73,8 @@ func _ready() -> void:
 	camera.limit_right = Globals.AREA_WIDTH
 	camera.limit_left = 0
 	camera.limit_top = 0
+	camera.position_smoothing_enabled = true
+	camera.position_smoothing_speed = default_camera_smoothing
 	
 	stun_timer = Timer.new()
 	stun_timer.timeout.connect(stun_timer.stop)
@@ -80,6 +86,7 @@ func _ready() -> void:
 	
 	respawn_timer = Timer.new()
 	respawn_timer.timeout.connect(respawn_timer.stop)
+	respawn_timer.wait_time = respawn_time_secs
 	add_child(respawn_timer)
 	
 	audio_listener = AudioListener2D.new()
@@ -89,10 +96,24 @@ func _ready() -> void:
 	GDSync.expose_var(self, "sprite_rotation")
 	GDSync.expose_var(self, "bird_direction")
 	GDSync.expose_var(self, "player_state")
+	GDSync.expose_var(respawn_timer, "time_left")
 	GDSync.connect_gdsync_owner_changed(self, owner_changed)
+	GDSync.expose_signal(Events.bird_bashed)
 	Events.coin_collected.connect(coin_collected)
 	Events.bird_bashed.connect(bird_bashed)
-	GDSync.expose_signal(Events.bird_bashed)
+	Events.begin_match.connect(begin_match)
+	Events.end_match.connect(end_match)
+	
+	player_state = PLAYER_STATES.RESPAWNING
+	respawn_timer.start(init_spawn_time_secs)
+	respawn_timer.paused = true
+
+func begin_match() -> void:
+	respawn_timer.paused = false
+
+func end_match() -> void:
+	pass
+
 
 func owner_changed(owner_id: int) -> void:
 	var is_owner: bool = GDSync.is_gdsync_owner(self)
@@ -109,10 +130,16 @@ func _process(_delta: float) -> void:
 		GDSync.sync_var(self, "sprite_rotation")
 		GDSync.sync_var(self, "bird_direction")
 		GDSync.sync_var(self, "player_state")
-	if sprite_rotation > 0:
-		animated_sprite.frame = dive_animation_frame
-	else:
-		animated_sprite.play_synced(bird_type)
+		if sprite_rotation > 0:
+			animated_sprite.set_frame_and_progress_synced(dive_animation_frame, 0)
+		elif player_state == PLAYER_STATES.RESPAWNING:
+			animated_sprite.play_synced("Egg")
+			var timer_progress = 1 - respawn_timer.time_left / respawn_timer.wait_time
+			animated_sprite.set_frame_and_progress_synced(int(timer_progress * 4), 0)
+			bird_direction = 1
+			sprite_rotation = 0
+		else:
+			animated_sprite.play_synced(bird_type)
 	animated_sprite.flip_h = bird_direction == 1
 	animated_sprite.rotation_degrees = sprite_rotation * bird_direction * -1
 	collision_shape.scale.x = bird_direction
@@ -176,6 +203,9 @@ func player_state_action(delta: float) -> void:
 		animation_player.stop_synced()
 	if player_state == PLAYER_STATES.RESPAWNING:
 		sprite_rotation = 0
+		bird_direction = 1
+	else:
+		camera.position_smoothing_speed = default_camera_smoothing
 	# Activate collision shape while diving
 	dive_collision_shape.monitoring = player_state == PLAYER_STATES.DIVING
 	dive_collision_shape.monitorable = player_state == PLAYER_STATES.DIVING
@@ -254,6 +284,8 @@ func bird_bashed(_basher_id: int, bashee_id: int, modifiers: Dictionary):
 
 func lose_coins_or_die(modifier: int) -> PLAYER_STATES:
 	sfx_bird_bash.play_synced()
+	sfx_diving.stop()
+	sfx_dive_start.stop()
 	var coins_to_drop = calculate_coin_drop_count(modifier)
 	if coins_to_drop > 0:
 		drop_coins(coins_to_drop)
@@ -262,6 +294,7 @@ func lose_coins_or_die(modifier: int) -> PLAYER_STATES:
 		return PLAYER_STATES.STUNNED
 	else:
 		position = Vector2(randi_range(100, Globals.AREA_WIDTH - 100), Globals.AREA_HEIGHT - 100)
+		camera.position_smoothing_speed = camera_smoothing_while_respawning
 		GDSync.player_set_data("falls", int(GDSync.player_get_data(GDSync.get_client_id(), "falls", 0)) + 1)
 		respawn_timer.start(respawn_time_secs)
 		return PLAYER_STATES.RESPAWNING

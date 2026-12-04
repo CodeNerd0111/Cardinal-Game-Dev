@@ -4,6 +4,7 @@ extends Control
 
 func _ready() -> void:
 	GDSync.start_multiplayer()
+	Globals.previous_scene = name
 	GDSync.connected.connect(get_tree().change_scene_to_file.bind("res://Scenes/Root/lobby_picker.tscn"))
 	GDSync.connection_failed.connect(connection_failed)
 	

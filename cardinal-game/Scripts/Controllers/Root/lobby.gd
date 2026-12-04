@@ -7,8 +7,21 @@ extends Control
 @onready var time_duration_selector = $HostOptions/TimeSelector
 @onready var time_duration_label = $HostOptions/TimeSelector/TimeLabel
 @onready var lobby_label = $LobbyIDLabel
+@onready var scene_transition_animation = $SceneTransitionAnimation/AnimationPlayer
+
+var gamemode_scenes = {
+	"timed": "res://Scenes/Root/GameModes/timed_match.tscn"
+}
 
 func _ready() -> void:
+	print(Globals.previous_scene)
+	if Globals.previous_scene.contains("LobbyPicker"):
+		scene_transition_animation.get_parent().get_node("CanvasLayer/Effect").color.a = 0
+	else:
+		scene_transition_animation.get_parent().get_node("CanvasLayer/Effect").color.a = 255
+		scene_transition_animation.play("Fade In")
+		await scene_transition_animation.animation_finished
+	
 	GDSync.host_changed.connect(host_changed)
 	
 	game_mode_selector.item_selected.connect(game_mode_selected)
@@ -43,5 +56,12 @@ func ui_start_game() -> void:
 func start_match_synced(lobby_data_key: String, lobby_data_value: Variant) -> void:
 	if lobby_data_key != "game_mode":
 		return
-	if lobby_data_value == "timed":
-		get_tree().change_scene_to_file("res://Scenes/Root/GameModes/timed_match.tscn")
+	var scene_path = gamemode_scenes.get(String(lobby_data_value), null)
+	if scene_path == null:
+		return
+	
+	scene_transition_animation.play("Fade Out")
+	await scene_transition_animation.animation_finished
+	Globals.previous_scene = name
+	get_tree().change_scene_to_file(scene_path)
+	

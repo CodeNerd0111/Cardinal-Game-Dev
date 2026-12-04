@@ -48,7 +48,7 @@ script = ExtResource("1_8ux22")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1193500125]
 scale = Vector2(0.1227876, 0.12278759)
 sprite_frames = ExtResource("2_becgc")
-animation = &"Crow"
+animation = &"Cardinal"
 flip_h = true
 script = ExtResource("3_orx8u")
 metadata/_custom_type_script = "uid://dqpkvnosbpdvd"

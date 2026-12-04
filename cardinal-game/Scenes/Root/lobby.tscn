@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://dwsql6gjjgbse" path="res://Scripts/Controllers/Root/lobby.gd" id="1_th0hy"]
 [ext_resource type="Texture2D" uid="uid://xb2oui2h6ids" path="res://Assets/Graphics/Environment/Cartoon_Forest_BG_01.png" id="2_qubbr"]
 [ext_resource type="PackedScene" uid="uid://cu2coyycllfbk" path="res://Scenes/UI/bird_button.tscn" id="2_s1f3j"]
+[ext_resource type="PackedScene" uid="uid://dscboeak3llde" path="res://Scenes/Root/scene_transition_animation.tscn" id="4_qubbr"]
 
 [node name="LobbyScreen" type="Control" unique_id=1932891560]
 layout_mode = 3
@@ -114,3 +115,5 @@ offset_right = -8.0
 offset_bottom = 29.0
 grow_horizontal = 0
 text = "Lobby ID:"
+
+[node name="SceneTransitionAnimation" parent="." unique_id=186417464 instance=ExtResource("4_qubbr")]

@@ -84,6 +84,7 @@ func lobby_creation_failed(lobby_name: String, _error: int) -> void:
 
 func lobby_joined(_lobby_name: String) -> void:
 	GDSync.player_set_username(username_input.text)
+	Globals.previous_scene = name
 	get_tree().change_scene_to_file("res://Scenes/Root/lobby.tscn")
 
 func lobby_join_failed(_lobby_name: String, _error: int) -> void:

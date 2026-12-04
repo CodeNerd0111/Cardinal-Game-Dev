@@ -9,6 +9,10 @@
 [ext_resource type="Texture2D" uid="uid://bqg3mxmj6m1r4" path="res://Assets/Graphics/Crow/JamesDown.svg" id="7_dwgyd"]
 [ext_resource type="Texture2D" uid="uid://c5h77y8e68b85" path="res://Assets/Graphics/Crow/JamesMid.svg" id="8_d228n"]
 [ext_resource type="Texture2D" uid="uid://c18o3mm8dil8p" path="res://Assets/Graphics/Crow/JamesUp.svg" id="9_dea70"]
+[ext_resource type="Texture2D" uid="uid://dgla4t8i6ofd2" path="res://Assets/Graphics/Egg/uncracked.svg" id="10_4ewp1"]
+[ext_resource type="Texture2D" uid="uid://c7k4qhnn4d5cn" path="res://Assets/Graphics/Egg/slightcrack.svg" id="11_xdeor"]
+[ext_resource type="Texture2D" uid="uid://bvwg7mmkjfoxa" path="res://Assets/Graphics/Egg/severecrack.svg" id="12_524n7"]
+[ext_resource type="Texture2D" uid="uid://e4prtwm0mqi3" path="res://Assets/Graphics/Egg/cracked.svg" id="13_upuoy"]
 
 [resource]
 animations = [{
@@ -62,4 +66,21 @@ animations = [{
 "loop": 1,
 "name": &"Crow",
 "speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("10_4ewp1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_xdeor")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_524n7")
+}, {
+"duration": 0.2,
+"texture": ExtResource("13_upuoy")
+}],
+"loop": 0,
+"name": &"Egg",
+"speed": 0.5
 }]

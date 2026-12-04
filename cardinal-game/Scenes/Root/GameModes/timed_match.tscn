@@ -12,6 +12,7 @@
 [ext_resource type="Script" uid="uid://xe2loijthdk6" path="res://addons/GD-Sync/Scripts/Types/NodeInstantiator.gd" id="6_dhlav"]
 [ext_resource type="PackedScene" uid="uid://be3hg1ojr14oi" path="res://Scenes/Characters/Pickups/coin.tscn" id="7_7mfjn"]
 [ext_resource type="AudioStream" uid="uid://kq5f4rrh52j2" path="res://Assets/Audio/main_game_daytime.wav" id="12_gwber"]
+[ext_resource type="PackedScene" uid="uid://dscboeak3llde" path="res://Scenes/Root/scene_transition_animation.tscn" id="13_bu0yh"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_s023m"]
 
@@ -147,4 +148,7 @@ metadata/_custom_type_script = "uid://xe2loijthdk6"
 [node name="MusicPlayer" type="AudioStreamPlayer" parent="." unique_id=2086049908]
 stream = ExtResource("12_gwber")
 volume_db = -8.0
-autoplay = true
+
+[node name="MatchTimer" type="Timer" parent="." unique_id=541835773]
+
+[node name="SceneTransitionAnimation" parent="." unique_id=186417464 instance=ExtResource("13_bu0yh")]

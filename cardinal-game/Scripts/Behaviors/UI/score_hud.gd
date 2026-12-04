@@ -9,6 +9,7 @@ var player_scores: Dictionary[String, int]
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	GDSync.player_data_changed.connect(update_scores)
+	GDSync.client_left.connect(remove_player)
 	for client_id in GDSync.lobby_get_all_clients():
 		player_scores.set(GDSync.player_get_username(client_id), 0)
 		update_scoreboard()
@@ -19,6 +20,9 @@ func update_scores(client_id: int, key: String, value: Variant) -> void:
 		update_scoreboard()
 		if client_id == GDSync.get_client_id():
 			coin_label.text = "Coins: %s" % str(value)
+
+func remove_player(client_id: int) -> void:
+	player_scores.erase(GDSync.player_get_username(client_id))
 
 func update_scoreboard() -> void:
 	var usernames = player_scores.keys()
