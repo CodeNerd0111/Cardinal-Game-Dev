@@ -2,8 +2,42 @@
 
 [ext_resource type="Script" uid="uid://dwsql6gjjgbse" path="res://Scripts/Controllers/Root/lobby.gd" id="1_th0hy"]
 [ext_resource type="Texture2D" uid="uid://xb2oui2h6ids" path="res://Assets/Graphics/Environment/Cartoon_Forest_BG_01.png" id="2_qubbr"]
-[ext_resource type="PackedScene" uid="uid://cu2coyycllfbk" path="res://Scenes/UI/bird_button.tscn" id="2_s1f3j"]
+[ext_resource type="Theme" uid="uid://dfssid4vhnvh4" path="res://Assets/Graphics/ui_theme.tres" id="4_1omps"]
 [ext_resource type="PackedScene" uid="uid://dscboeak3llde" path="res://Scenes/Root/scene_transition_animation.tscn" id="4_qubbr"]
+[ext_resource type="Texture2D" uid="uid://be14kw45r0vg7" path="res://addons/kenney's all-in-1/Vector/panel_border_grey_detail.svg" id="4_yvwie"]
+[ext_resource type="Texture2D" uid="uid://c8rxnst7k7065" path="res://addons/kenney's all-in-1/Vector/panel_brown_dark.svg" id="5_bcjgg"]
+[ext_resource type="SpriteFrames" uid="uid://wxqxt4ckt80r" path="res://Assets/Graphics/bird_sprite_frames.tres" id="5_ov6jv"]
+[ext_resource type="Texture2D" uid="uid://bcq367a1f500q" path="res://addons/kenney's all-in-1/Vector/panel_brown_dark_corners_a.svg" id="6_hlasb"]
+[ext_resource type="Texture2D" uid="uid://bhueymbbo2yau" path="res://addons/kenney's all-in-1/Vector/minimap_arrow_d.svg" id="7_e0plu"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_cyu1i"]
+font_size = 36
+font_color = Color(0.30642983, 0.20654273, 0.100779854, 1)
+shadow_size = 6
+shadow_color = Color(0.5803922, 0.39607844, 0.20784314, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_s023m"]
+texture = ExtResource("7_e0plu")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_r21d1"]
+texture = ExtResource("7_e0plu")
+modulate_color = Color(0.5370987, 0.5370987, 0.5370987, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yapiq"]
+texture = ExtResource("7_e0plu")
+modulate_color = Color(0.735357, 0.735357, 0.735357, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_n4k6u"]
+texture = ExtResource("7_e0plu")
+modulate_color = Color(0.38857287, 0.38857287, 0.38857287, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rmgew"]
+texture = ExtResource("7_e0plu")
+
+[sub_resource type="LabelSettings" id="LabelSettings_yvwie"]
+font_color = Color(0.30588236, 0.20784314, 0.101960786, 1)
+shadow_size = 2
+shadow_color = Color(0.5803922, 0.39607844, 0.20784314, 1)
 
 [node name="LobbyScreen" type="Control" unique_id=1932891560]
 layout_mode = 3
@@ -15,7 +49,7 @@ grow_vertical = 2
 script = ExtResource("1_th0hy")
 
 [node name="Backdrop" type="TextureRect" parent="." unique_id=324956316]
-modulate = Color(0.5580363, 0.45277643, 0.316318, 1)
+modulate = Color(1.353, 1.353, 1.353, 0.627)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -27,40 +61,16 @@ grow_vertical = 2
 scale = Vector2(0.6, 0.6)
 texture = ExtResource("2_qubbr")
 
-[node name="PlayerOptions" type="HFlowContainer" parent="." unique_id=213179065]
-layout_mode = 1
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -224.0
-offset_top = -233.0
-offset_right = -24.0
-grow_horizontal = 0
-grow_vertical = 0
-
-[node name="CardinalOption" parent="PlayerOptions" unique_id=287848833 instance=ExtResource("2_s1f3j")]
-layout_mode = 2
-bird_type = "Cardinal"
-
-[node name="BlueJayOption" parent="PlayerOptions" unique_id=691740359 instance=ExtResource("2_s1f3j")]
-layout_mode = 2
-bird_type = "Blue Jay"
-
-[node name="CrowOption" parent="PlayerOptions" unique_id=159379184 instance=ExtResource("2_s1f3j")]
-layout_mode = 2
-bird_type = "Crow"
-
 [node name="HostOptions" type="Control" parent="." unique_id=761616105]
 visible = false
 layout_mode = 1
 anchors_preset = 2
 anchor_top = 1.0
 anchor_bottom = 1.0
-offset_left = 24.0
-offset_top = -312.0
-offset_right = 224.0
+offset_left = 23.0
+offset_top = -436.0
+offset_right = 223.0
+offset_bottom = -124.0
 grow_vertical = 0
 
 [node name="BeginMatchButton" type="Button" parent="HostOptions" unique_id=975999047]
@@ -104,16 +114,169 @@ offset_right = 281.0
 offset_bottom = 20.0
 text = "Round Duration: 01:00"
 
-[node name="LobbyIDLabel" type="Label" parent="." unique_id=1177364648]
+[node name="LobbyBanner" type="NinePatchRect" parent="." unique_id=735942575]
+custom_minimum_size = Vector2(485, 76)
 layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -242.5
+offset_top = 76.0
+offset_right = 242.5
+offset_bottom = 152.0
+grow_horizontal = 2
+theme = ExtResource("4_1omps")
+texture = ExtResource("4_yvwie")
+draw_center = false
+region_rect = Rect2(-2, -2, 68, 68)
+patch_margin_left = 20
+patch_margin_top = 20
+patch_margin_right = 20
+patch_margin_bottom = 20
+
+[node name="Interior" type="NinePatchRect" parent="LobbyBanner" unique_id=1577822232]
+show_behind_parent = true
+custom_maximum_size = Vector2(469, 60)
+layout_mode = 1
+anchors_preset = 15
 anchor_right = 1.0
-offset_left = -81.0
-offset_top = 6.0
-offset_right = -8.0
-offset_bottom = 29.0
-grow_horizontal = 0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_bcjgg")
+patch_margin_left = 16
+patch_margin_top = 16
+patch_margin_right = 16
+patch_margin_bottom = 16
+
+[node name="LobbyIDLabel" type="Label" parent="LobbyBanner" unique_id=1177364648]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -242.5
+offset_top = -25.0
+offset_right = 242.5
+offset_bottom = 25.0
+grow_horizontal = 2
+grow_vertical = 2
 text = "Lobby ID:"
+label_settings = SubResource("LabelSettings_cyu1i")
+horizontal_alignment = 1
+
+[node name="BirdPaginator" type="Control" parent="." unique_id=1928903541]
+custom_minimum_size = Vector2(240, 100)
+custom_maximum_size = Vector2(300, -1)
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -150.0
+offset_top = -248.0
+offset_right = 150.0
+offset_bottom = -82.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="Panel" type="NinePatchRect" parent="BirdPaginator" unique_id=506934127]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -10.0
+offset_right = 20.0
+offset_bottom = 10.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("4_1omps")
+texture = ExtResource("6_hlasb")
+region_rect = Rect2(0, 0, 64, 64)
+patch_margin_left = 16
+patch_margin_top = 16
+patch_margin_right = 16
+patch_margin_bottom = 16
+
+[node name="BirdSelectLeft" type="Button" parent="BirdPaginator" unique_id=1101561412]
+self_modulate = Color(0.6392157, 0.4392157, 0.22745098, 1)
+custom_minimum_size = Vector2(16, 24)
+custom_maximum_size = Vector2(16, 24)
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -12.0
+offset_right = 16.0
+offset_bottom = 12.0
+grow_vertical = 2
+rotation = -1.5707964
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_styles/normal = SubResource("StyleBoxTexture_s023m")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_r21d1")
+theme_override_styles/hover = SubResource("StyleBoxTexture_yapiq")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_n4k6u")
+theme_override_styles/focus = SubResource("StyleBoxTexture_rmgew")
+
+[node name="BirdContainer" type="Control" parent="BirdPaginator" unique_id=1057728966]
+custom_maximum_size = Vector2(100, 100)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -50.0
+offset_right = 150.0
+offset_bottom = 50.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BirdSelection" type="AnimatedSprite2D" parent="BirdPaginator/BirdContainer" unique_id=264617800]
+position = Vector2(49.999992, 53.999992)
+scale = Vector2(0.12777777, 0.12777779)
+sprite_frames = ExtResource("5_ov6jv")
+animation = &"Blue Jay"
+frame = 2
+flip_h = true
+
+[node name="Label" type="Label" parent="BirdPaginator" unique_id=1043832223]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -68.5
+offset_right = 68.5
+offset_bottom = 23.0
+grow_horizontal = 2
+text = "Choose your bird:"
+label_settings = SubResource("LabelSettings_yvwie")
+
+[node name="BirdSelectRight" type="Button" parent="BirdPaginator" unique_id=299554210]
+self_modulate = Color(0.6392157, 0.4392157, 0.22745098, 1)
+custom_minimum_size = Vector2(16, 24)
+custom_maximum_size = Vector2(16, 24)
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -16.0
+offset_top = -12.0
+offset_bottom = 12.0
+grow_horizontal = 0
+grow_vertical = 2
+rotation = 1.5707964
+pivot_offset_ratio = Vector2(0.5, 0.5)
+theme_override_styles/normal = SubResource("StyleBoxTexture_s023m")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_r21d1")
+theme_override_styles/hover = SubResource("StyleBoxTexture_yapiq")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_n4k6u")
+theme_override_styles/focus = SubResource("StyleBoxTexture_rmgew")
 
 [node name="SceneTransitionAnimation" parent="." unique_id=186417464 instance=ExtResource("4_qubbr")]

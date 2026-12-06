@@ -1,7 +1,7 @@
 extends Node
 
 @onready var music_player = $MusicPlayer
-@onready var match_timer = $MatchTimer
+@onready var match_timer: Timer = $MatchTimer
 @onready var scene_transition_animation = $SceneTransitionAnimation/AnimationPlayer
 
 
