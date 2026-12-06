@@ -11,6 +11,9 @@
 [ext_resource type="Texture2D" uid="uid://bbmx1f2hivaq1" path="res://Assets/Graphics/Environment/Background Layers/Ground.png" id="6_bu0yh"]
 [ext_resource type="Script" uid="uid://xe2loijthdk6" path="res://addons/GD-Sync/Scripts/Types/NodeInstantiator.gd" id="6_dhlav"]
 [ext_resource type="PackedScene" uid="uid://be3hg1ojr14oi" path="res://Scenes/Characters/Pickups/coin.tscn" id="7_7mfjn"]
+[ext_resource type="Texture2D" uid="uid://ct437lc15ife1" path="res://Assets/Graphics/Coin.svg" id="8_4dcky"]
+[ext_resource type="Texture2D" uid="uid://cocwncgoroc2t" path="res://addons/kenney's all-in-1/Vector/banner_hanging.svg" id="8_rvrh7"]
+[ext_resource type="Texture2D" uid="uid://bi1bmp6ktwjy7" path="res://addons/kenney's all-in-1/Vector/banner_classic_curtain.svg" id="10_8ippv"]
 [ext_resource type="AudioStream" uid="uid://kq5f4rrh52j2" path="res://Assets/Audio/main_game_daytime.wav" id="12_gwber"]
 [ext_resource type="PackedScene" uid="uid://dscboeak3llde" path="res://Scenes/Root/scene_transition_animation.tscn" id="13_bu0yh"]
 
@@ -24,6 +27,22 @@ normal = Vector2(1, 0)
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_4qt4r"]
 normal = Vector2(-1, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_cyu1i"]
+font_size = 24
+font_color = Color(0.25490198, 0.13725491, 0.07058824, 1)
+outline_size = 4
+outline_color = Color(0.13725491, 0.12156863, 0.1254902, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_rvrh7"]
+font_size = 28
+outline_size = 5
+outline_color = Color(0.59607846, 0.29803923, 0.22745098, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_8ippv"]
+font_size = 48
+outline_size = 10
+outline_color = Color(0.59607846, 0.29803923, 0.22745098, 1)
 
 [node name="Game" type="Node2D" unique_id=1029246183]
 script = ExtResource("1_jlddn")
@@ -84,7 +103,7 @@ shape = SubResource("WorldBoundaryShape2D_4qt4r")
 
 [node name="UILayer" type="CanvasLayer" parent="." unique_id=119569144]
 
-[node name="GameScreen" type="Control" parent="UILayer" unique_id=1542447190]
+[node name="ScoreUI" type="Control" parent="UILayer" unique_id=1542447190]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -93,21 +112,49 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("2_5vswn")
 
-[node name="Scoreboard" type="Panel" parent="UILayer/GameScreen" unique_id=1321824434]
+[node name="TextureRect" type="TextureRect" parent="UILayer/ScoreUI" unique_id=1137992084]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -98.0
+offset_bottom = 98.0
+grow_horizontal = 0
+texture = ExtResource("8_4dcky")
+expand_mode = 1
+
+[node name="CoinLabel" type="Label" parent="UILayer/ScoreUI/TextureRect" unique_id=513422612]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -51.0
+offset_top = -17.0
+offset_right = 45.5
+offset_bottom = 17.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "0"
+label_settings = SubResource("LabelSettings_cyu1i")
+horizontal_alignment = 1
+
+[node name="Scoreboard" type="Panel" parent="UILayer/ScoreUI" unique_id=1321824434]
 layout_mode = 1
 offset_left = 8.0
 offset_top = 8.0
 offset_right = 208.0
 offset_bottom = 258.0
 
-[node name="Usernames" type="VFlowContainer" parent="UILayer/GameScreen/Scoreboard" unique_id=457295506]
+[node name="Usernames" type="VFlowContainer" parent="UILayer/ScoreUI/Scoreboard" unique_id=457295506]
 layout_mode = 0
 offset_left = 3.0
 offset_top = 3.0
 offset_right = 148.0
 offset_bottom = 247.0
 
-[node name="Scores" type="VFlowContainer" parent="UILayer/GameScreen/Scoreboard" unique_id=705973552]
+[node name="Scores" type="VFlowContainer" parent="UILayer/ScoreUI/Scoreboard" unique_id=705973552]
 layout_mode = 0
 offset_left = 155.0
 offset_top = 3.0
@@ -115,17 +162,84 @@ offset_right = 197.0
 offset_bottom = 247.0
 reverse_fill = true
 
-[node name="CoinLabel" type="Label" parent="UILayer/GameScreen" unique_id=513422612]
-layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
+[node name="TimeProgress" type="Control" parent="UILayer" unique_id=357557239]
+layout_mode = 3
+anchors_preset = 15
 anchor_right = 1.0
-offset_left = -109.0
-offset_top = 9.0
-offset_right = -13.0
-offset_bottom = 32.0
-grow_horizontal = 0
-text = "Coins: 0"
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="UILayer/TimeProgress" unique_id=2096165472]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -128.0
+offset_top = 6.0
+offset_right = 128.0
+offset_bottom = 70.0
+grow_horizontal = 2
+texture = ExtResource("8_rvrh7")
+
+[node name="Label" type="Label" parent="UILayer/TimeProgress/TextureRect" unique_id=1148533605]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -91.739136
+offset_top = -17.5
+offset_right = 91.739136
+offset_bottom = 21.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "14:30"
+label_settings = SubResource("LabelSettings_rvrh7")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="WinnerMessage" type="Control" parent="UILayer" unique_id=1678109168]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="UILayer/WinnerMessage" unique_id=1183045254]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -424.0
+offset_top = -106.0
+offset_right = 424.0
+offset_bottom = 106.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("10_8ippv")
+
+[node name="Label" type="Label" parent="UILayer/WinnerMessage/TextureRect" unique_id=187954402]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -278.5
+offset_top = -46.0
+offset_right = 278.5
+offset_bottom = 21.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Winner: graeuidsnfajskc"
+label_settings = SubResource("LabelSettings_8ippv")
+horizontal_alignment = 1
 
 [node name="Enemies" type="Node2D" parent="." unique_id=1737978975]
 
@@ -147,7 +261,6 @@ metadata/_custom_type_script = "uid://xe2loijthdk6"
 
 [node name="MusicPlayer" type="AudioStreamPlayer" parent="." unique_id=2086049908]
 stream = ExtResource("12_gwber")
-volume_db = -8.0
 
 [node name="MatchTimer" type="Timer" parent="." unique_id=541835773]
 

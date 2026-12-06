@@ -9,6 +9,8 @@
 [ext_resource type="SpriteFrames" uid="uid://wxqxt4ckt80r" path="res://Assets/Graphics/bird_sprite_frames.tres" id="5_ov6jv"]
 [ext_resource type="Texture2D" uid="uid://bcq367a1f500q" path="res://addons/kenney's all-in-1/Vector/panel_brown_dark_corners_a.svg" id="6_hlasb"]
 [ext_resource type="Texture2D" uid="uid://bhueymbbo2yau" path="res://addons/kenney's all-in-1/Vector/minimap_arrow_d.svg" id="7_e0plu"]
+[ext_resource type="AudioStream" uid="uid://b8qr4u4ctlqtf" path="res://Assets/Audio/sfx/click.wav" id="9_bcjgg"]
+[ext_resource type="AudioStream" uid="uid://ooapdjx7bv7c" path="res://Assets/Audio/main_menu_music.wav" id="10_hlasb"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_cyu1i"]
 font_size = 36
@@ -267,5 +269,11 @@ theme_override_styles/pressed = SubResource("StyleBoxTexture_r21d1")
 theme_override_styles/hover = SubResource("StyleBoxTexture_yapiq")
 theme_override_styles/disabled = SubResource("StyleBoxTexture_n4k6u")
 theme_override_styles/focus = SubResource("StyleBoxTexture_rmgew")
+
+[node name="ClickSound" type="AudioStreamPlayer" parent="BirdPaginator" unique_id=1496935195]
+stream = ExtResource("9_bcjgg")
+
+[node name="MusicPlayer" type="AudioStreamPlayer" parent="." unique_id=679094323]
+stream = ExtResource("10_hlasb")
 
 [node name="SceneTransitionAnimation" parent="." unique_id=186417464 instance=ExtResource("4_qubbr")]

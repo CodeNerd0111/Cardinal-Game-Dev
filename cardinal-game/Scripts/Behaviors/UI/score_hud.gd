@@ -1,6 +1,6 @@
 extends Control
 
-@onready var coin_label: Label = $CoinLabel
+@onready var coin_label: Label = $TextureRect/CoinLabel
 @onready var scoreboard_usernames: VFlowContainer = $Scoreboard/Usernames
 @onready var scoreboard_scores:VFlowContainer = $Scoreboard/Scores
 
@@ -8,6 +8,7 @@ var player_scores: Dictionary[String, int]
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	Events.end_match.connect(hide)
 	GDSync.player_data_changed.connect(update_scores)
 	GDSync.client_left.connect(remove_player)
 	for client_id in GDSync.lobby_get_all_clients():
@@ -19,7 +20,7 @@ func update_scores(client_id: int, key: String, value: Variant) -> void:
 		player_scores.set(GDSync.player_get_username(client_id), int(value))
 		update_scoreboard()
 		if client_id == GDSync.get_client_id():
-			coin_label.text = "Coins: %s" % str(value)
+			coin_label.text = str(value)
 
 func remove_player(client_id: int) -> void:
 	player_scores.erase(GDSync.player_get_username(client_id))

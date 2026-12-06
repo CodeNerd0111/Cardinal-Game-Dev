@@ -1,5 +1,6 @@
 extends Control
 
+@onready var music_player = $MusicPlayer
 @onready var host_options = $HostOptions
 @onready var begin_match_button = $HostOptions/BeginMatchButton
 @onready var game_mode_selector = $HostOptions/GameModeOptions
@@ -8,6 +9,7 @@ extends Control
 @onready var scene_transition_animation = $SceneTransitionAnimation/AnimationPlayer
 @onready var bird_selection_left: Button = $BirdPaginator/BirdSelectLeft
 @onready var bird_selection_right: Button = $BirdPaginator/BirdSelectRight
+@onready var bird_select_sound: AudioStreamPlayer = $BirdPaginator/ClickSound
 @onready var bird_sprite_container: Control = $BirdPaginator/BirdContainer
 @onready var bird_sprite: AnimatedSprite2D = $BirdPaginator/BirdContainer/BirdSelection
 
@@ -19,6 +21,8 @@ var gamemode_scenes = {
 
 func _ready() -> void:
 	GDSync.lobby_open()
+	music_player.play()
+	music_player.finished.connect(music_player.play)
 	if Globals.previous_scene.contains("LobbyPicker"):
 		scene_transition_animation.get_parent().get_node("CanvasLayer/Effect").color.a = 0
 	else:
@@ -48,6 +52,7 @@ func _process(_delta: float) -> void:
 	bird_sprite.play()
 
 func ui_bird_changed(pagination_direction: int) -> void:
+	bird_select_sound.play()
 	current_bird_selection = ((current_bird_selection + pagination_direction) + len(Globals.BIRD_TYPES)) % len(Globals.BIRD_TYPES)
 	GDSync.player_set_data("bird_type", Globals.BIRD_TYPES[current_bird_selection])
 	bird_sprite_container.tooltip_text = Globals.BIRD_TYPES[current_bird_selection]
