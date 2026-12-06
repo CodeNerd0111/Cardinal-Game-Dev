@@ -4,7 +4,6 @@ extends Control
 @onready var begin_match_button = $HostOptions/BeginMatchButton
 @onready var game_mode_selector = $HostOptions/GameModeOptions
 @onready var time_duration_selector = $HostOptions/TimeSelector
-@onready var time_duration_label = $HostOptions/TimeSelector/TimeLabel
 @onready var lobby_label = $LobbyBanner/LobbyIDLabel
 @onready var scene_transition_animation = $SceneTransitionAnimation/AnimationPlayer
 @onready var bird_selection_left: Button = $BirdPaginator/BirdSelectLeft
@@ -19,6 +18,7 @@ var gamemode_scenes = {
 }
 
 func _ready() -> void:
+	GDSync.lobby_open()
 	if Globals.previous_scene.contains("LobbyPicker"):
 		scene_transition_animation.get_parent().get_node("CanvasLayer/Effect").color.a = 0
 	else:
@@ -29,7 +29,6 @@ func _ready() -> void:
 	GDSync.host_changed.connect(host_changed)
 	
 	game_mode_selector.item_selected.connect(game_mode_selected)
-	time_duration_selector.value_changed.connect(round_duration_changed)
 	begin_match_button.pressed.connect(ui_start_game)
 	
 	lobby_label.text = "Lobby ID: %s" % GDSync.lobby_get_name()
@@ -42,6 +41,7 @@ func _ready() -> void:
 	bird_selection_left.pressed.connect(ui_bird_changed.bind(-1))
 	bird_selection_right.pressed.connect(ui_bird_changed.bind(1))
 	
+	GDSync.player_set_data("bird_type", Globals.BIRD_TYPES[current_bird_selection])
 	GDSync.lobby_tag_changed.connect(start_match_synced)
 
 func _process(_delta: float) -> void:
@@ -61,14 +61,11 @@ func host_changed(is_host : bool, _new_host_id : int):
 func game_mode_selected(index: int) -> void:
 	time_duration_selector.visible = index == 0
 
-func round_duration_changed(value: int) -> void:
-	time_duration_label.text = "Round Duration: %02d:%02d" % [value / 60.0, value % 60]
-
 func ui_start_game() -> void:
-	GDSync.lobby_set_tag("in_lobby", false)
+	GDSync.lobby_close()
 	match game_mode_selector.selected:
 		0:
-			GDSync.lobby_set_tag("duration", time_duration_selector.value)
+			GDSync.lobby_set_tag("duration", time_duration_selector.value * 60)
 			GDSync.lobby_set_tag("game_mode", "timed")
 
 func start_match_synced(lobby_data_key: String, lobby_data_value: Variant) -> void:
@@ -81,5 +78,5 @@ func start_match_synced(lobby_data_key: String, lobby_data_value: Variant) -> vo
 	scene_transition_animation.play("Fade Out")
 	await scene_transition_animation.animation_finished
 	Globals.previous_scene = name
-	get_tree().change_scene_to_file(scene_path)
-	
+	if GDSync.is_host():
+		GDSync.change_scene(scene_path)

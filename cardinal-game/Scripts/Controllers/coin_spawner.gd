@@ -10,6 +10,7 @@ func _ready() -> void:
 	add_child(spawn_timer)
 	spawn_timer.timeout.connect(spawn_coins.bind(GDSync.lobby_get_player_count()))
 	spawn_coins(GDSync.lobby_get_player_count())
+	Events.end_match.connect(GDSync.multiplayer_queue_free.bind(self))
 
 func spawn_coins(n: int) -> void:
 	if !GDSync.is_host():

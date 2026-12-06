@@ -25,9 +25,13 @@ func _ready() -> void:
 
 func end_game() -> void:
 	Events.end_match.emit()
+	if GDSync.is_host():
+		for coin in get_tree().get_nodes_in_group("coin"):
+			GDSync.multiplayer_queue_free(coin)
 	music_player.stop()
 	await get_tree().create_timer(end_match_buffer_time_secs).timeout
 	scene_transition_animation.play("Fade Out")
 	await scene_transition_animation.animation_finished
 	Globals.previous_scene = name
-	get_tree().change_scene_to_file("res://Scenes/Root/lobby.tscn")
+	if GDSync.is_host():
+		GDSync.change_scene("res://Scenes/Root/lobby.tscn")

@@ -53,11 +53,14 @@ func cancel() -> void:
 	settings_button.visible = true
 	credits_button.visible = true
 	cancel_button.visible = false
+	no_lobby_alert.hide()
+	lobby_unjoinable_alert.hide()
 	misc_error.hide()
 
 func lobby_received(lobby: Dictionary) -> void:
+	print(lobby)
 	if lobby:
-		if lobby.get("Tags").get("in_lobby"):
+		if lobby.get("Open"):
 			GDSync.lobby_join(lobby.get("Name"))
 		else:
 			join_lobby_button.disabled = false
@@ -75,7 +78,6 @@ func ui_create_lobby() -> void:
 
 func lobby_created(lobby_name: String) -> void:
 	GDSync.lobby_join(lobby_name)
-	GDSync.lobby_set_tag("in_lobby", true)
 
 func lobby_creation_failed(lobby_name: String, _error: int) -> void:
 	join_lobby_button.disabled = false

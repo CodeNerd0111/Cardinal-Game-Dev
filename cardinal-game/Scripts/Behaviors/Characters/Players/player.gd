@@ -112,8 +112,8 @@ func begin_match() -> void:
 	respawn_timer.paused = false
 
 func end_match() -> void:
-	pass
-
+	if GDSync.is_gdsync_owner(self):
+		GDSync.multiplayer_queue_free(self)
 
 func owner_changed(owner_id: int) -> void:
 	var is_owner: bool = GDSync.is_gdsync_owner(self)
