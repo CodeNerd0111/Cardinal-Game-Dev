@@ -74,9 +74,10 @@ func lobby_received(lobby: Dictionary) -> void:
 func ui_create_lobby() -> void:
 	join_lobby_button.disabled = true
 	create_lobby_button.disabled = true
-	GDSync.lobby_create(str(GDSync.get_client_id()))
+	GDSync.lobby_create(str(GDSync.get_client_id()), "", true, 30)
 
 func lobby_created(lobby_name: String) -> void:
+	GDSync.lobby_get_player_limit()
 	GDSync.lobby_join(lobby_name)
 
 func lobby_creation_failed(lobby_name: String, _error: int) -> void:

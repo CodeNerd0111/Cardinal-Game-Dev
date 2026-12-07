@@ -16,6 +16,8 @@ uniqueUsername=false
 [application]
 
 config/name="Bird Bash"
+config/description="Desc."
+config/version="1.0"
 run/main_scene="uid://cqi73fef4cpw0"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"

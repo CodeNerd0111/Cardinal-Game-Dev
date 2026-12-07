@@ -1,6 +1,6 @@
 [gd_resource type="StyleBoxTexture" format=3 uid="uid://b15pq2w8kj4yd"]
 
-[ext_resource type="Texture2D" uid="uid://bggweh81bih8w" path="res://addons/kenney's all-in-1/Vector/panel_brown_corners_b.svg" id="1_clgig"]
+[ext_resource type="Texture2D" uid="uid://bggweh81bih8w" path="res://Assets/Graphics/Imports/panel_brown_corners_b.svg" id="1_clgig"]
 
 [resource]
 texture = ExtResource("1_clgig")

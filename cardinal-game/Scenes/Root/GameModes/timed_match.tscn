@@ -12,8 +12,8 @@
 [ext_resource type="Script" uid="uid://xe2loijthdk6" path="res://addons/GD-Sync/Scripts/Types/NodeInstantiator.gd" id="6_dhlav"]
 [ext_resource type="PackedScene" uid="uid://be3hg1ojr14oi" path="res://Scenes/Characters/Pickups/coin.tscn" id="7_7mfjn"]
 [ext_resource type="Texture2D" uid="uid://ct437lc15ife1" path="res://Assets/Graphics/Coin.svg" id="8_4dcky"]
-[ext_resource type="Texture2D" uid="uid://cocwncgoroc2t" path="res://addons/kenney's all-in-1/Vector/banner_hanging.svg" id="8_rvrh7"]
-[ext_resource type="Texture2D" uid="uid://bi1bmp6ktwjy7" path="res://addons/kenney's all-in-1/Vector/banner_classic_curtain.svg" id="10_8ippv"]
+[ext_resource type="Texture2D" uid="uid://cocwncgoroc2t" path="res://Assets/Graphics/Imports/banner_hanging.svg" id="9_8ippv"]
+[ext_resource type="Texture2D" uid="uid://bi1bmp6ktwjy7" path="res://Assets/Graphics/Imports/banner_classic_curtain.svg" id="10_m5mmh"]
 [ext_resource type="AudioStream" uid="uid://kq5f4rrh52j2" path="res://Assets/Audio/main_game_daytime.wav" id="12_gwber"]
 [ext_resource type="PackedScene" uid="uid://dscboeak3llde" path="res://Scenes/Root/scene_transition_animation.tscn" id="13_bu0yh"]
 
@@ -180,7 +180,7 @@ offset_top = 6.0
 offset_right = 128.0
 offset_bottom = 70.0
 grow_horizontal = 2
-texture = ExtResource("8_rvrh7")
+texture = ExtResource("9_8ippv")
 
 [node name="Label" type="Label" parent="UILayer/TimeProgress/TextureRect" unique_id=1148533605]
 layout_mode = 1
@@ -222,7 +222,7 @@ offset_right = 424.0
 offset_bottom = 106.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("10_8ippv")
+texture = ExtResource("10_m5mmh")
 
 [node name="Label" type="Label" parent="UILayer/WinnerMessage/TextureRect" unique_id=187954402]
 layout_mode = 1
